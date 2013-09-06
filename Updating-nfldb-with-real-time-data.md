@@ -1,5 +1,3 @@
-## Updating nfldb with real time data
-
 Whenever you want to update your database, run the following command:
 
     nfldb-update
