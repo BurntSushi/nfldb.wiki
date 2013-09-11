@@ -21,7 +21,9 @@ There are only 7 tables in the database. Here is a brief description of each:
 
 You can get an overview of the entire database and the relationships between 
 each table with the
-[Entity-Relationship (ER) diagrams](#er-diagrams) at the bottom of this page.
+[Entity-Relationship (ER) 
+diagrams](https://github.com/BurntSushi/nfldb/wiki/The-data-model#er-diagrams)
+at the bottom of this page.
 
 
 ## ER diagrams
