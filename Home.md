@@ -15,7 +15,7 @@ our IRC channel `#nflgame` on FreeNode.
 * Guides
     * [The data model](https://github.com/BurntSushi/nfldb/wiki/The-data-model)
     * [An introduction to the query interface](https://github.com/BurntSushi/nfldb/wiki/An-introduction-to-the-query-interface)
-    * [disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
+    * [Disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
     * [Watching plays with nflvid](https://github.com/BurntSushi/nfldb/wiki/Watching-plays-with-nflvid)
 * Reference
     * [Statistical categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories)
