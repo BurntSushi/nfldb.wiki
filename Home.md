@@ -13,6 +13,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Installation](https://github.com/BurntSushi/nfldb/wiki/Installation)
     * [Updating nfldb with real time data](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data)
 * Guides
+    * [The data model](https://github.com/BurntSushi/nfldb/wiki/The-data-model)
     * [An introduction to the query interface](https://github.com/BurntSushi/nfldb/wiki/An-introduction-to-the-query-interface)
     * [Watching plays with nflvid](https://github.com/BurntSushi/nfldb/wiki/Watching-plays-with-nflvid)
 * Reference
