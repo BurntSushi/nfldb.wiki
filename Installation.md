@@ -54,7 +54,7 @@ Start the postgresql server, login as postgres and set an encrypted password:
     # ALTER ROLE postgres WITH ENCRYPTED PASSWORD 'choose a superuser password';
 
 Now edit `/var/lib/postgres/data/pg_hba.conf` (as `root` or as `postgres`) and 
-change all instances of "trust" to "md5". Restart postgresql:
+change all instances of `trust` to `md5`. Restart postgresql:
 
     systemctl restart postgresql
 
