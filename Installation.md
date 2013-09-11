@@ -65,7 +65,7 @@ Start the postgresql server, login as postgres and set an encrypted password:
 
     systemctl enable postgresql
     systemctl start postgresql
-    psql
+    psql -U postgres
     # ALTER ROLE postgres WITH ENCRYPTED PASSWORD 'choose a superuser password';
 
 Now edit `/var/lib/postgres/data/pg_hba.conf` (as `root` or as `postgres`) and 
