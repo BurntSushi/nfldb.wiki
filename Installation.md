@@ -91,8 +91,10 @@ You should now be able to login as that user and connect to `nfldb`:
     psql -U nfldb nfldb
 
 The above instructions are very likely to vary depending on the Linux 
-distribution that you're using. I have no idea what the steps are on Mac or
-Windows. Remember that all you need to do is create an empty database.
+distribution that you're using. Also, the above options set up your PostgreSQL
+server to be a bit more secure than is required. Finally, I have no idea what 
+the steps are on Mac or Windows. Remember that all you need to do is create an 
+empty database.
 
 
 ### Importing the nfldb database
