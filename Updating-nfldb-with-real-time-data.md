@@ -41,7 +41,8 @@ available, then `nfldb-update` will not modify your database (which makes it
 idempotent). Finally, `nfldb-update` acquires a write lock on each table, which 
 means that it is the only program that can write to the database while it is 
 running. (Other programs can still query the database while `nfldb-update` is 
-running.)
-
-
+running.) This means that it is actually permissible to have multiple
+instances of `nfldb-update` running simultaneously on the same database;
+they will not conflict with each other. (Although I can't currently think of
+why you would want to do that.)
 
