@@ -74,7 +74,7 @@ for g in q.as_games():
 
 And the output:
 
-```
+```bash
 [andrew@Liger nflgame] python2 scratch.py 
 Preseason 2013 week 1 on 08/09 at 07:30PM, NE (31) at PHI (22)
 Preseason 2013 week 2 on 08/16 at 08:00PM, TB (21) at NE (25)
