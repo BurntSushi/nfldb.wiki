@@ -107,6 +107,25 @@ Avant caught a pass for 6 yards and had the ball stripped by Josh
 Wilson, which was recovered by Perry Riley and returned for 6 yards.
 
 
+### Aggregate statistics
+
+To keep things simple and to avoid duplication of data, nfldb does not store 
+any aggregate statistics. Instead, they must be computed on the fly. 
+Thankfully, there is a fast way to do it with PostgreSQL's aggregate functions.
+For example, we could find the top ten quarterbacks by passing yards for the 
+2012 regular season with the following query:
+
+```sql
+SELECT player.full_name, SUM(play_player.passing_yds)
+FROM play_player
+LEFT JOIN player ON player.player_id = play_player.player_id
+LEFT JOIN game ON game.gsis_id = play_player.gsis_id
+WHERE game.season_year = 2012 AND game.season_type = 'Regular'
+GROUP BY player.full_name
+ORDER BY SUM(play_player.passing_yds) DESC
+LIMIT 10
+```
+
 ## ER diagrams
 
 Entity-Relationship (ER) diagrams are used to graphically represent the schema of a 
