@@ -170,3 +170,47 @@ And the output is:
 ...
 ```
 
+Or we can flip it around and ask for any games in which Julian Edelman had a 
+touchdown in the 2012 regular season:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+q.player(full_name='Julian Edelman').play(offense_tds=1)
+for g in q.as_games():
+    print g
+```
+
+(Note that the `offense_tds` field is actually a derived field and not part of 
+the nfldb database schema. It is documented on the
+[statistical categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories)
+page.)
+
+And the output of the above code is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+Regular 2012 week 3 on 09/23 at 08:20PM, NE (30) at BAL (31)
+Regular 2012 week 11 on 11/18 at 04:25PM, IND (24) at NE (59)
+Regular 2012 week 12 on 11/22 at 08:20PM, NE (49) at NYJ (19)
+```
+
+Of course, we can also fetch the results as plays too:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+q.player(full_name='Julian Edelman').play(offense_tds=1)
+for p in q.as_plays():
+    print p
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py             
+(NE, OPP 7, Q2, 2 and 7) (:07) (Shotgun) T.Brady pass short middle to J.Edelman for 7 yards, TOUCHDOWN.
+(NE, OPP 2, Q3, 3 and 2) (11:10) (Shotgun) T.Brady pass short left to J.Edelman for 2 yards, TOUCHDOWN.
+(NE, OWN 44, Q2, 3 and 5) (3:17) (Shotgun) T.Brady pass deep left to J.Edelman for 56 yards, TOUCHDOWN.
+```
+
