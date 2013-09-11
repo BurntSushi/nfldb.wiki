@@ -99,7 +99,7 @@ empty database.
 
 ### Importing the nfldb database
 
-First, you'll need to [download a zip file of the SQL to create the 
+[Download a zip file of the SQL to create the 
 database](burntsushi.net/stuff/nfldb/nfldb.sql.zip). Unzip it with whatever
 utility you like. Once **you've unzipped the downloaded file**, you can import 
 it into the database you created in the previous step:
