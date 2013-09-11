@@ -240,8 +240,8 @@ FINISHED NFLDB UPDATE AT 2013-09-11 22:08:07.327157+00:00
 -------------------------------------------------------------------------------
 ```
 
-Note that you may have different output, particularly if games have been since 
-the SQL database you downloaded was last updated. In order to keep your 
+Note that you may have different output, particularly if games have been played 
+since the SQL database you downloaded was last updated. In order to keep your 
 database up to date with current statistics, please see
 [updating nfldb with real time 
 data](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data).
