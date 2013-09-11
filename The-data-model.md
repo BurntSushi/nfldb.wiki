@@ -69,11 +69,12 @@ row in this table corresponds to statistics recorded by **a single player in a
 single play**.
 
 Let's look at a fairly complex play that occurred in the Eagles/Redskins game 
-in the first week of the 2013 regular season:
+during the first week of the 2013 regular season in the 4th quarter with 13:55
+remaining on the clock:
 
-    (13:55) (No Huddle, Shotgun) M.Vick pass short right to J.Avant to PHI 33 
-    for 6 yards (J.Wilson). FUMBLES (J.Wilson), RECOVERED by WAS-P.Riley at
-    PHI 35. P.Riley to PHI 29 for 6 yards (J.Avant).
+    M.Vick pass short right to J.Avant to PHI 33 for 6 yards (J.Wilson).
+    FUMBLES (J.Wilson), RECOVERED by WAS-P.Riley at PHI 35.
+    P.Riley to PHI 29 for 6 yards (J.Avant).
 
 This particular play has a `gsis_id` of `2013090900`, a `drive_id` of `21` and 
 a `play_id` of `3717`. We can then use that information to see the statistics 
@@ -90,6 +91,8 @@ LEFT JOIN player ON player.player_id = play_player.player_id
 WHERE (gsis_id, drive_id, play_id) = ('2013090900', 21, 3717)
 ```
 
+And the output of that query is:
+
 ```
   full_name   | passing_yds | receiving_rec | receiving_yds | fumbles_forced | defense_ffum | defense_frec_yds 
 --------------+-------------+---------------+---------------+----------------+--------------+------------------
@@ -98,6 +101,11 @@ WHERE (gsis_id, drive_id, play_id) = ('2013090900', 21, 3717)
  Josh Wilson  |           0 |             0 |             0 |              0 |            1 |                0
  Perry Riley  |           0 |             0 |             0 |              0 |            0 |                6
 ```
+
+The statistics record that Michael Vick threw a pass for 6 yards, Jason
+Avant caught a pass for 6 yards and had the ball stripped by Josh
+Wilson, which was recovered by Perry Riley and returned for 6 yards.
+
 
 ## ER diagrams
 
