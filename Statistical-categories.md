@@ -3,8 +3,10 @@ instances of the [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play) and
 [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) classes.
 
 They are listed here to prevent them from cluttering the API documentation.
+Note that this list *complements* the instance variables in the API
+documentation.
 
-## Play statistics
+### Play statistics
 
 Field | Description
 --- | ---
@@ -24,7 +26,7 @@ timeout | Team took a time out.
 xp_aborted | The extra point was aborted.
 
 
-## Player statistics
+### Player statistics
 
 Field | Description
 --- | ---
