@@ -263,7 +263,7 @@ q.andalso(extreme_scores)
 print q.show_where()
 ```
 
-And the output is:
+And the output is (manually formatted):
 
 ```sql
 game.season_type = 'Regular' AND game.season_year = 2012
