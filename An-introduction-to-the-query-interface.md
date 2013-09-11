@@ -143,9 +143,7 @@ And the output is:
 [Field Goal  ] NE  from OWN 34 to OPP 17 (lasted 04:26 - Q4 04:31 to Q4 00:05)
 [Punt        ] BUF from OPP 42 to OPP 44 (lasted 01:11 - Q3 00:28 to Q4 14:17)
 [End of Half ] NE  from OWN 20 to OWN 20 (lasted 00:34 - Q2 00:34 to Q2 00:00)
-.
-.
-.
+...
 ```
 
 (If you're bothered by the order of the drives, see the
@@ -169,8 +167,6 @@ And the output is:
 (BUF, OWN 20, Q4, 1 and 10) (:05) (Shotgun) E.Manuel pass short middle to F.Jackson to BUF 32 for 12 yards. FUMBLES, recovered by BUF-E.Manuel at BUF 29. E.Manuel to BUF 29 for no gain (A.Dennard).
 (NE, OWN 35, Q4) S.Gostkowski kicks 65 yards from NE 35 to end zone, Touchback. Kick through end zone.
 (NE, OPP 17, Q4, 3 and 13) (:09) S.Gostkowski 35 yard field goal is GOOD, Center-D.Aiken, Holder-R.Allen.
-.
-.
-.
+...
 ```
 
