@@ -141,7 +141,7 @@ Regular 2012 week 3 on 09/23 at 08:20PM, NE (30) at BAL (31)
 Regular 2012 week 4 on 09/30 at 01:00PM, NE (52) at BUF (28)
 ```
 
-While that was is perfectly OK, the Query interface will let you specify a 
+While that is perfectly OK, the Query interface will let you specify a 
 *list* of values for a field instead of a single value, which will match if the 
 field is equal to *any* of the values in the list. Using that knowledge, we can 
 also get the first four games like so:
@@ -160,7 +160,7 @@ disjunctively? This can be done by using the
 [QueryOR](http://pdoc.burntsushi.net/nfldb#nfldb.QueryOR)
 function, which creates a regular Query class, but it combines *all* criteria 
 disjunctively. For example, to get every game in nfldb where either the home 
-or the away team had more than 59 points:
+or the away team had at least 59 points:
 
 ```python
 q = nfldb.QueryOR(db)
