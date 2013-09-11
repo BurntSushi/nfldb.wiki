@@ -144,7 +144,7 @@ first.**
 ## Installing the nfldb Python module
 
 If you've made it this far, congratulations&mdash;the hard part is over!
-Installing the `nfldb` Python module should be installed through `pip` from
+The `nfldb` Python module should be installed through `pip` from
 [PyPI](https://pypi.python.org):
 
     pip2 install nfldb
