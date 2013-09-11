@@ -26,6 +26,79 @@ diagrams](https://github.com/BurntSushi/nfldb/wiki/The-data-model#er-diagrams)
 section of this page.
 
 
+### What kind of player meta data is stored?
+
+The data in the `player` table corresponds to information scraped off of roster 
+and player profile pages on NFL.com. (In fact, this is the only data in nfldb 
+that is scraped.) NFL.com pages are used so that players can be matched with 
+their statistical data via unique identifiers, rather than having to rely on a 
+fuzzy name matching algorithm.
+
+This data includes players who are no longer playing. In this case, their team 
+is `UNK`. This leads to a nice property of the data in the `player` table: 
+**any player with a team not equal to `UNK` is currently on that team's 
+roster**. Therefore, the roster of a team as known by nfldb can easily be 
+accessed with nfldb's query interface:
+
+```python
+import nfldb
+
+db = nfldb.connect()
+query = nfldb.Query(db).player(team='NE')
+for p in query.sort(('status', 'asc')).as_players():
+    print p.full_name, p.position, p.status
+```
+
+Whether the data in the `player` table is current or not depends on how quickly 
+NFL.com updates their data and whether you're [updating your 
+database](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data)
+frequently. In my experience, NFL.com's data can be slow to update during the 
+offseason, but is relatively quick during the season.
+
+Finally, it is important to note that most of the columns in the `player` table 
+can be `NULL`. This means that not all data is available for all players. (We 
+are at the mercy of the consistency of NFL.com's roster and player profile 
+pages.) In my experience, the data is usually very complete for active players.
+
+
+### What is the `play_player` table?
+
+The `play_player` table is arguably the most important table in the entire 
+database. Namely, it is **the only table which stores player statistics**. Each 
+row in this table corresponds to statistics recorded by **a single player in a 
+single play**.
+
+Let's look at a fairly complex play that occurred in the Eagles/Redskins game 
+in the first week of the 2013 regular season:
+
+    (13:55) (No Huddle, Shotgun) M.Vick pass short right to J.Avant to PHI 33 
+    for 6 yards (J.Wilson). FUMBLES (J.Wilson), RECOVERED by WAS-P.Riley at
+    PHI 35. P.Riley to PHI 29 for 6 yards (J.Avant).
+
+This particular play has a `gsis_id` of `2013090900`, a `drive_id` of `21` and 
+a `play_id` of `3717`. We can then use that information to see the statistics 
+recorded by each player in that play. (Note that I've restricted the `SELECT` 
+fields in the query below to make the output readable here. You may want to try 
+`SELECT * ...`.)
+
+```sql
+SELECT
+    full_name, passing_yds, receiving_rec, receiving_yds,
+    fumbles_forced, defense_ffum, defense_frec_yds
+FROM play_player
+LEFT JOIN player ON player.player_id = play_player.player_id
+WHERE (gsis_id, drive_id, play_id) = ('2013090900', 21, 3717)
+```
+
+```
+  full_name   | passing_yds | receiving_rec | receiving_yds | fumbles_forced | defense_ffum | defense_frec_yds 
+--------------+-------------+---------------+---------------+----------------+--------------+------------------
+ Michael Vick |           6 |             0 |             0 |              0 |            0 |                0
+ Jason Avant  |           0 |             1 |             6 |              1 |            0 |                0
+ Josh Wilson  |           0 |             0 |             0 |              0 |            1 |                0
+ Perry Riley  |           0 |             0 |             0 |              0 |            0 |                6
+```
+
 ## ER diagrams
 
 Entity-Relationship (ER) diagrams are used to graphically represent the schema of a 
