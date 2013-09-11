@@ -199,7 +199,7 @@ for pp in q.sort('passing_yds').limit(10).as_aggregate():
     print pp.player, pp.passing_yds
 ```
 
-Then run `python2 top-ten-qbs.py`. The output I get is:
+Then run `python2 top-ten-qbs.py`. The output I get (in about 1.3 seconds) is:
 
 ```bash
 [andrew@Liger nfldb] python2 top-ten-qbs.py
