@@ -56,8 +56,8 @@ As `root`:
     mkdir /var/lib/postgres/data
     chown -c -R postgres:postgres /var/lib/postgres
 
-As Linux user `postgres`, configure PostgreSQL to always use UTF-8 when
-creating new databases:
+As Linux user `postgres`, initialize and PostgreSQL data directory and 
+configure it to always use UTF-8 when creating new databases:
 
     initdb -D /var/lib/postgres/data --locale=en_US.UTF-8 --encoding=UNICODE
 
