@@ -25,6 +25,10 @@ each table with the
 diagrams](https://github.com/BurntSushi/nfldb/wiki/The-data-model#er-diagrams)
 section of this page.
 
+The rest of this page describes the data stored in the database with SQL
+examples. An explicit effort was made **not** to talk about the nfldb Python 
+module.
+
 
 ### What kind of player meta data is stored?
 
