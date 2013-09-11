@@ -266,6 +266,10 @@ print q.show_where()
 And the output is:
 
 ```sql
-((game.season_type = 'Regular' AND game.season_year = 2012 AND (game.away_score >= 59 OR game.home_score >= 59 OR game.away_score = 0 OR game.home_score = 0)))
+game.season_type = 'Regular' AND game.season_year = 2012
+AND (game.away_score >= 59
+     OR game.home_score >= 59
+     OR game.away_score = 0
+     OR game.home_score = 0)
 ```
 
