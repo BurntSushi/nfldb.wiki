@@ -12,12 +12,14 @@ our IRC channel `#nflgame` on FreeNode.
 * Installation and maintenance
     * [Installation](https://github.com/BurntSushi/nfldb/wiki/Installation)
     * [Updating nfldb with real time data](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data)
-* Guides
+* Searching the database
     * [The data model](https://github.com/BurntSushi/nfldb/wiki/The-data-model)
     * [An introduction to the query interface](https://github.com/BurntSushi/nfldb/wiki/An-introduction-to-the-query-interface)
     * [Sorting results](https://github.com/BurntSushi/nfldb/wiki/Sorting-results)
     * [Disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
     * [More examples](https://github.com/BurntSushi/nfldb/wiki/More-examples)
+* Watching videos of plays
+    * [Downloading footage](https://github.com/BurntSushi/nfldb/wiki/Downloading-footage)
     * [Watching plays with nflvid](https://github.com/BurntSushi/nfldb/wiki/Watching-plays-with-nflvid)
 * Reference
     * [Statistical categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories)
