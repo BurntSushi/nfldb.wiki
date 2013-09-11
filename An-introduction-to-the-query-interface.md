@@ -7,6 +7,20 @@ Before we get started, please *briefly familiarize yourself* with the
 Namely, get a feel for the methods available and get your juices flowing by 
 reading a few of the examples.
 
+Also, I encourage you to tweak the examples you find here to satisfy your 
+curiosity. In order to that though, you will need to know which statistical 
+categories are available to you. Many of them are documented as instance 
+variables on the following classes:
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game),
+[Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive),
+[Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play),
+[PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) and
+[Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player).
+But all of the play and player statistics are documented on the
+[statistical
+categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories)
+page to avoid cluttering the API documentation.
+
 
 ### Getting started
 
@@ -70,4 +84,33 @@ Preseason 2013 week 4 on 08/29 at 07:30PM, NYG (20) at NE (28)
 
 From here on out, examples will omit the first two lines that import nfldb and 
 connect to the database.
+
+
+### Feeling the flexibility
+
+The query interface can be composed in many different ways. For example, the 
+above example could be written this way:
+
+```python
+
+q = nfldb.Query(db)
+q.game(season_year=2013)
+q.game(season_type='Preseason')
+q.game(team='NE')
+for g in q.as_games():
+    print g
+```
+
+Or we could write it like this:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2013).game(season_type='Preseason').game(team='NE')
+for g in q.as_games():
+    print g
+```
+
+And you'll get the exact same output. This is because the Query class 
+**combines all criteria conjunctively**. In other words, *all criteria must be 
+satisfied for a result to be included*.
 
