@@ -186,7 +186,7 @@ or else game times will not be correct for you.
 
 If everything is up and running, then you should be able to run this program 
 and see a list of the top ten quarterbacks by passing yards in the 2012 regular 
-season:
+season. Save this to a file called `top-ten-qbs.py`:
 
 ```python
 import nfldb
@@ -197,5 +197,21 @@ q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
 for pp in q.sort('passing_yds').limit(10).as_aggregate():
     print pp.player, pp.passing_yds
+```
+
+Then run `python2 top-ten-qbs.py`. The output I get is:
+
+```bash
+[andrew@Liger nfldb] python2 top-ten-qbs.py
+Drew Brees (NO, QB) 5177
+Matthew Stafford (DET, QB) 4965
+Tony Romo (DAL, QB) 4903
+Tom Brady (NE, QB) 4799
+Matt Ryan (ATL, QB) 4719
+Peyton Manning (DEN, QB) 4667
+Andrew Luck (IND, QB) 4374
+Aaron Rodgers (GB, QB) 4303
+Josh Freeman (TB, QB) 4065
+Carson Palmer (ARI, QB) 4018
 ```
 
