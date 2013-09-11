@@ -169,7 +169,7 @@ If so, you should copy it to your default configuration directory and name it
     mkdir -p $HOME/.config/nfldb
     cp /etc/xdg/nfldb/config.ini.sample $HOME/.config/nfldb/config.ini
 
-If your on Windows, try to find where Python is installed in your machine 
+If you're on Windows, try to find where Python is installed in your machine 
 (maybe `C:/Python2.7`?) and look in there for a directory path similar to the
 one above. You should then copy `config.ini.sample` to `config.ini` in the
 same directory and ignore the stuff above about your "default configuration
