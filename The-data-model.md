@@ -113,19 +113,38 @@ Wilson, which was recovered by Perry Riley and returned for 6 yards.
 To keep things simple and to avoid duplication of data, nfldb does not store 
 any aggregate statistics. Instead, they must be computed on the fly. 
 Thankfully, there is a fast way to do it with PostgreSQL's aggregate functions.
-For example, we could find the top ten quarterbacks by passing yards for the 
-2012 regular season with the following query:
+For example, we could find the top quarterbacks in the 2012 regular season with 
+more than 4500 passing yards:
 
 ```sql
-SELECT player.full_name, SUM(play_player.passing_yds)
+SELECT player.full_name, SUM(play_player.passing_yds) AS passing_yds
 FROM play_player
 LEFT JOIN player ON player.player_id = play_player.player_id
 LEFT JOIN game ON game.gsis_id = play_player.gsis_id
 WHERE game.season_year = 2012 AND game.season_type = 'Regular'
 GROUP BY player.full_name
-ORDER BY SUM(play_player.passing_yds) DESC
-LIMIT 10
+HAVING SUM(play_player.passing_yds) >= 4500
+ORDER BY passing_yds DESC
 ```
+
+And the output is:
+
+```
+    full_name     | passing_yds 
+------------------+-------------
+ Drew Brees       |        5177
+ Matthew Stafford |        4965
+ Tony Romo        |        4903
+ Tom Brady        |        4799
+ Matt Ryan        |        4719
+ Peyton Manning   |        4667
+```
+
+When writing aggregate queries, the `WHERE` clause specifies *what to 
+aggregate* while the `HAVING` clause specifies *which aggregate results to 
+return*. Namely, `WHERE` is used before aggregation while `HAVING` is used 
+after aggregation.
+
 
 ## ER diagrams
 
