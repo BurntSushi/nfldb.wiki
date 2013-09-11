@@ -280,5 +280,6 @@ that go more in depth with some features:
 
 * [Sorting results](https://github.com/BurntSushi/nfldb/wiki/Sorting-results)
 * [Disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
+* [Aggregate searching](https://github.com/BurntSushi/nfldb/wiki/Aggregate-searching)
 * [More examples](https://github.com/BurntSushi/nfldb/wiki/More-examples)
 
