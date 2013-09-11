@@ -34,7 +34,8 @@ tracker](https://github.com/BurntSushi/nfldb/issues/new). If you're thinking,
 "I'm not sure if this belongs on an issue tracker..." then my answer to you is: 
 "Yes it does! Post it!"
 
-Alternatively, please join us on the IRC channel `#nflgame` at FreeNode.
+Alternatively, please join us on the IRC channel `#nflgame` at FreeNode and I 
+or someone else can help you as soon as we can.
 
 
 ## Setting up the nfldb database
