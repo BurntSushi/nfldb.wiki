@@ -116,7 +116,7 @@ Depending on your machine, this step may take a while. On my considerably beefy
 machine, it takes a couple minutes. (Most of the time is spent creating 
 indexes.)
 
-To make sure it worked, try connecting to the database and seeing the list
+To make sure it worked, try connecting to the database and viewing the list
 of tables:
 
     [andrew@Liger nfldb] psql -U nfldb nfldb
