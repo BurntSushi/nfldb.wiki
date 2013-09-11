@@ -45,7 +45,7 @@ defense_pass_def | Incomplete pass was due primarily to a defensive player's act
 defense_puntblk | Defensive player blocked a punt.
 defense_qbhit | Defensive player knocked the quarterback to the ground and the quarterback was not the ball carrier.
 defense_safe | Tackle by a defensive player that resulted in a safety. This is in addition to a tackle.
-defense_sk | Defensive player sacked the quarterback.
+defense_sk | Defensive player sacked the quarterback. Note that this is the only field that is a floating point number. Namely, there can be half-credit sacks.
 defense_sk_yds | Yards lost as a result of a sack.
 defense_tkl | A defensive player tackle. (This include defense_tkl_primary.)
 defense_tkl_loss | Defensive player tackled the runner behind the line of scrimmage. Play must have ended, player must have received a tackle stat, has to be an offensive player tackled.
