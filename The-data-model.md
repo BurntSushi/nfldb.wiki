@@ -37,17 +37,18 @@ fuzzy name matching algorithm.
 This data includes players who are no longer playing. In this case, their team 
 is `UNK`. This leads to a nice property of the data in the `player` table: 
 **any player with a team not equal to `UNK` is currently on that team's 
-roster**. Therefore, the roster of a team as known by nfldb can easily be 
-accessed with nfldb's query interface:
+roster**. Therefore, the roster of a team (sorted by player status, position
+and name) as known by nfldb can easily be accessed with the following query:
 
-```python
-import nfldb
-
-db = nfldb.connect()
-query = nfldb.Query(db).player(team='NE')
-for p in query.sort(('status', 'asc')).as_players():
-    print p.full_name, p.position, p.status
+```sql
+SELECT full_name, position, status
+FROM player
+WHERE team = 'NE'
+ORDER BY status ASC, position ASC, full_name ASC
 ```
+
+Similarly, you could get every player currently on a roster by using
+`team != 'UNK'`.
 
 Whether the data in the `player` table is current or not depends on how quickly 
 NFL.com updates their data and whether you're [updating your 
