@@ -24,7 +24,8 @@ The
 [nfldb.connect](http://pdoc.burntsushi.net/nfldb#nfldb.connect)
 function will read your configuration file, connect to the database, perform 
 any available schema upgrades to your database and return a handle to the 
-database.
+database. `nfldb.connect` can also take specific connection information if you 
+don't want to use a configuration file.
 
 The next step is running a successful query. The
 [nfldb.Query](http://pdoc.burntsushi.net/nfldb#nfldb.Query)
@@ -43,4 +44,30 @@ following methods:
 [as_play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_play_players),
 [as_players](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_players) or
 [as_aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_aggregate).
+
+If all is well, then the following should print the first four preseason games 
+of the 2013 season for the Patriots:
+
+```python
+import nfldb
+db = nfldb.connect()
+
+q = nfldb.Query(db)
+q.game(season_year=2013, season_type='Preseason', team='NE')
+for g in q.as_games():
+    print g
+```
+
+And the output:
+
+```
+[andrew@Liger nflgame] python2 scratch.py 
+Preseason 2013 week 1 on 08/09 at 07:30PM, NE (31) at PHI (22)
+Preseason 2013 week 2 on 08/16 at 08:00PM, TB (21) at NE (25)
+Preseason 2013 week 3 on 08/22 at 07:30PM, NE (9) at DET (40)
+Preseason 2013 week 4 on 08/29 at 07:30PM, NYG (20) at NE (28)
+```
+
+From here on out, examples will omit the first two lines that import nfldb and 
+connect to the database.
 
