@@ -20,6 +20,11 @@ nfldb module provides several important things:
 Therefore, I strongly encourage the use of the nfldb Python module with the 
 nfldb database schema.
 
+**It is important that you install the database before the nfldb Python 
+module**. This is to prevent nfldb from accidentally creating an empty database 
+and inserting all of the data via the `nfldb-update` script. While this will 
+work, it will take considerably longer than importing a ready-made database.
+
 One last note before we begin: I am not a Windows user and have therefore not 
 devoted any significant resources to making this guide friendly for Windows 
 users. I wholeheartedly welcome contributions to make this guide more Windows 
