@@ -214,3 +214,37 @@ And the output is:
 (NE, OWN 44, Q2, 3 and 5) (3:17) (Shotgun) T.Brady pass deep left to J.Edelman for 56 yards, TOUCHDOWN.
 ```
 
+
+### Down with equality
+
+Searching with comparison operators like `<=` or `>` is supported. You can use 
+them by appending a special suffix to a field. The following are the valid 
+suffixes:
+
+* **__lt** - `<` or "less than"
+* **__le** - `<=` or "less than or equal to"
+* **__gt** - `>` or "greater than"
+* **__ge** - `>=` or "greater than or equal to"
+* **__ne** - `!=` or "does not equal"
+
+And by default no suffix means `==` or "equal to".
+
+To see them in action, we might want to find all of Tom Brady's passes for over 
+60 yards in the 2012 regular season:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+q.player(full_name='Tom Brady').play(passing_yds__ge=60)
+for p in q.as_plays():
+    print p
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+(NE, OWN 17, Q2, 1 and 10) (9:56) (Shotgun) T.Brady pass short left to S.Vereen for 83 yards, TOUCHDOWN.
+(NE, OWN 37, Q3, 3 and 10) (10:00) (Shotgun) T.Brady pass deep middle to D.Stallworth for 63 yards, TOUCHDOWN. NE 12-Brady 18th career game with 4+ TD passes, passing Johnny Unitas for 4th most all-time.
+```
+
