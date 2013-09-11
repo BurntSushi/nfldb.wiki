@@ -23,7 +23,7 @@ You can get an overview of the entire database and the relationships between
 each table with the
 [Entity-Relationship (ER) 
 diagrams](https://github.com/BurntSushi/nfldb/wiki/The-data-model#er-diagrams)
-at the bottom of this page.
+section of this page.
 
 
 ## ER diagrams
