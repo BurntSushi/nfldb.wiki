@@ -26,13 +26,25 @@ users. I wholeheartedly welcome contributions to make this guide more Windows
 (or Mac) friendly.
 
 
-## Importing the nfldb database
+## Getting help
+
+If you run into any kind of trouble while trying to get nfldb installed, please 
+[open a new issue on nfldb's issue 
+tracker](https://github.com/BurntSushi/nfldb/issues/new). If you're thinking, 
+"I'm not sure if this belongs on an issue tracker..." then my answer to you is: 
+"Yes it does! Post it!"
+
+
+## Setting up the nfldb database
 
 If you don't already have PostgreSQL installed on your system, [you will need 
 to install it](https://wiki.postgresql.org/wiki/Detailed_installation_guides).
 
+
+### Creating a database
+
 Once it's installed, you will need to add a new database that you can import
-nfldb into. On Linux with systemd, these are the rough steps that I
+nfldb into. On Archlinux with systemd, these are the rough steps that I
 tend to follow:
 
 As `root`:
@@ -71,8 +83,113 @@ password for the postgres user again):
 
     createdb -U postgres -O nfldb nfldb
 
-You should now be able to login as that user:
+You should now be able to login as that user and connect to `nfldb`:
 
-    psql -U nfldb
+    psql -U nfldb nfldb
 
+The above instructions are very likely to vary depending on the Linux 
+distribution that you're using. I have no idea what the steps are on Mac or
+Windows. Remember that all you need to do is create an empty database.
+
+
+### Importing the nfldb database
+
+First, you'll need to [download a zip file of the SQL to create the 
+database](burntsushi.net/stuff/nfldb/nfldb.sql.zip). Unzip it with whatever
+utility you like. Once **you've unzipped the downloaded file**, you can import 
+it into the database you created in the previous step:
+
+    psql -U nfldb nfldb < nfldb.sql
+
+Depending on your machine, this step may take a while. On my considerably beefy 
+machine, it takes a couple minutes.
+
+To make sure it worked, try connecting to the database and seeing the list
+of tables:
+
+    [andrew@Liger nfldb] psql -U nfldb nfldb
+    psql (9.2.4)
+    Type "help" for help.
+    
+    nfldb=# \d
+               List of relations
+     Schema |    Name     | Type  | Owner  
+    --------+-------------+-------+-------
+     public | drive       | table | nfldb
+     public | game        | table | nfldb
+     public | meta        | table | nfldb
+     public | play        | table | nfldb
+     public | play_player | table | nfldb
+     public | player      | table | nfldb
+     public | team        | table | nfldb
+    (7 rows)
+
+If you're a Windows user, you'll need to look for a way to import a SQL file
+into an empty database. Note that you **still need to unzip the downloaded file 
+first.**
+
+
+## Installing the nfldb Python module
+
+If you've made it this far, congratulations&mdash;the hard part is over!
+Installing the `nfldb` Python module should be installed through `pip` from
+[PyPI](https://pypi.python.org):
+
+    pip2 install nfldb
+
+It will automatically install dependencies for you (which include `nflgame`,
+`psycopg2` and `enum34`).
+
+Note that that [nfldb's PyPI page](https://pypi.python.org/pypi/nfldb) also 
+has a download link to a Windows installer that might work for you if you 
+already have Python installed on your system. However, I don't believe it will
+automatically install dependencies for you. Your best bet, I think, is to get
+`pip` working on your machine.
+
+### Configuring nfldb
+
+Once the nfldb Python module is installed, only one step remains: we need to 
+tell nfldb how to connect to the database you created earlier. You'll need
+to find the default configuration file that was installed with nfldb. On Unix
+based systems, it will probably be in one of these locations:
+
+    /etc/xdg/nfldb/config.ini.sample
+    /usr/share/nfldb/config.ini.sample
+    /usr/local/share/nfldb/config.ini.sample
+
+If so, you should copy it to your default configuration directory and name it 
+`config.ini`:
+
+    mkdir -p $HOME/.config/nfldb
+    cp /etc/xdg/nfldb/config.ini.sample $HOME/.config/nfldb/config.ini
+
+If your on Windows, try to find where Python is installed in your machine 
+(maybe `C:/Python2.7`?) and look in there for a directory path similar to the
+one above. You should then copy `config.ini.sample` to `config.ini` in the
+same directory and ignore the stuff above about your "default configuration
+directory".
+
+Once you have a `config.ini` file (and ***not*** a `config.ini.sample` file),
+open it with your favorite text editor and fill in the information. If you've
+followed the above instructions, then the only thing you must change is the
+`password` setting. You may also want to change the `timezone` setting
+or else game times will not be correct for you.
+
+
+## Testing that nfldb is installed and working
+
+If everything is up and running, then you should be able to run this program 
+and see a list of the top ten quarterbacks by passing yards in the 2012 regular 
+season:
+
+```python
+import nfldb
+
+db = nfldb.connect()
+q = nfldb.Query(db)
+
+q.game(season_year=2012, season_type='Regular')
+for pp in q.sort('passing_yds').limit(10).as_aggregate():
+    print pp.player, pp.passing_yds
+```
 
