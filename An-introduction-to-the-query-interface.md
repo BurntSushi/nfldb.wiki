@@ -248,3 +248,37 @@ And the output is:
 (NE, OWN 37, Q3, 3 and 10) (10:00) (Shotgun) T.Brady pass deep middle to D.Stallworth for 63 yards, TOUCHDOWN. NE 12-Brady 18th career game with 4+ TD passes, passing Johnny Unitas for 4th most all-time.
 ```
 
+Or we could even look for all passes between 40 and 50 yards:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+q.player(full_name='Tom Brady')
+q.play(passing_yds__ge=40, passing_yds__le=50)
+for p in q.as_plays():
+    print p
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+(NE, OWN 33, Q1, 2 and 5) (8:57) (Shotgun) T.Brady pass deep right to R.Gronkowski to BUF 26 for 41 yards (J.Rogers). Caught at BUF 32, slanting to sideline.
+(NE, OPP 46, Q1, 1 and 10) (5:59) (No Huddle, Shotgun) T.Brady pass deep left to W.Welker for 46 yards, TOUCHDOWN.
+(NE, OPP 44, Q3, 2 and 1) (2:09) (No Huddle, Shotgun) T.Brady pass deep right to M.Hoomanawanui to SF 3 for 41 yards (D.Whitner).
+```
+
+
+## More reading
+
+This concludes a basic introduction to the Query interface. We've gone over how 
+to run a simple query, mixing and matching search criteria with different kinds 
+of results, and how to use comparison operators for broader searching.
+
+While this is enough to get you started, there are a few follow up articles 
+that go more in depth with some features:
+
+* [Sorting results](https://github.com/BurntSushi/nfldb/wiki/Sorting-results)
+* [Disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
+* [More examples](https://github.com/BurntSushi/nfldb/wiki/More-examples)
+
