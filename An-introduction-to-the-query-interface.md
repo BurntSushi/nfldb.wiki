@@ -229,8 +229,8 @@ suffixes:
 
 And by default no suffix means `==` or "equal to".
 
-To see them in action, we might want to find all of Tom Brady's passes for over 
-60 yards in the 2012 regular season:
+To see them in action, we might want to find all of Tom Brady's passes for at 
+least 60 yards in the 2012 regular season:
 
 ```python
 q = nfldb.Query(db)
