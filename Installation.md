@@ -107,7 +107,8 @@ it into the database you created in the previous step:
     psql -U nfldb nfldb < nfldb.sql
 
 Depending on your machine, this step may take a while. On my considerably beefy 
-machine, it takes a couple minutes.
+machine, it takes a couple minutes. (Most of the time is spent creating 
+indexes.)
 
 To make sure it worked, try connecting to the database and seeing the list
 of tables:
