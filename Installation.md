@@ -37,7 +37,8 @@ If you run into any kind of trouble while trying to get nfldb installed, please
 [open a new issue on nfldb's issue 
 tracker](https://github.com/BurntSushi/nfldb/issues/new). If you're thinking, 
 "I'm not sure if this belongs on an issue tracker..." then my answer to you is: 
-"Yes it does! Post it!"
+"Yes it does! Post it!" Not only does it help me stay organized, but it 
+benefits others that come after you who run into similar problems.
 
 Alternatively, please join us on the IRC channel `#nflgame` at FreeNode and I 
 or someone else can help you as soon as we can.
