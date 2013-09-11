@@ -19,11 +19,37 @@ There are only 7 tables in the database. Here is a brief description of each:
 * **play** stores a row for each play in a single drive.
 * **play_player** stores a row for each player statistic in a single play.
 
-You can gets an overview of the entire database and the relationships between 
-each table with a condensed Entity-Relationship (ER) diagram:
+You can get an overview of the entire database and the relationships between 
+each table with the
+[Entity-Relationship (ER) diagrams](#ER-diagrams) at the bottom of this page.
+
+
+## ER diagrams
+
+Entity-Relationship (ER) diagrams are used to graphically represent the schema of a 
+database. They show each entity, its attributes and the relationships between 
+each entity. In the ER diagrams for nfldb, entities correspond to tables and 
+attributes correspond to columns in a table.
+
+An example of a relationship would be one-to-many between games and drives. 
+Namely, for each game, there can be *zero or more* drives associated with that 
+game and for each drive, there must be *exactly one* game associated with that 
+drive.
+
+Note that the ER diagrams do not contain derived fields. You can see 
+documentation for each statistical category (including derived fields) on the
+[statistical 
+categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories) 
+page.
+
+There are two ER diagrams. The first is a condensed version that omits many of 
+the statistical categories for plays and players. (Click on the image to get a 
+full PDF of the ER diagram.)
 
 [![Shortened ER diagram for nfldb](http://burntsushi.net/stuff/nfldb/nfldb-condensed.png)](http://burntsushi.net/stuff/nfldb/nfldb-condensed.pdf)
 
-The full ER diagram, with all of the statistical categories, is also available:
+The second is a full ER diagram, with all of the statistical categories:
 
 [![Full ER diagram for nfldb](http://burntsushi.net/stuff/nfldb/nfldb.png)](http://burntsushi.net/stuff/nfldb/nfldb.pdf)
+
+
