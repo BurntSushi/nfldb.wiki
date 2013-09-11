@@ -69,10 +69,10 @@ specifies that the password should be encrypted.
 Create a database with the same name as the user (you will have to enter the
 password for the postgres user again):
 
-  createdb -U postgres -O nfldb nfldb
+    createdb -U postgres -O nfldb nfldb
 
 You should now be able to login as that user:
 
-  psql -U nfldb
+    psql -U nfldb
 
 
