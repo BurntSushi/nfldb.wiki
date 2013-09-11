@@ -130,3 +130,27 @@ rushing_twopta | A rushing two-point conversion attempt.
 rushing_twoptm | A successful rushing two-point conversion.
 rushing_twoptmissed | An unsuccessful rushing two-point conversion.
 rushing_yds | Yards resulting from a rush.
+
+The following fields are derived statistics computed from a combination
+of some of the fields above.
+
+Field | Description
+--- | ---
+offense_yds | 
+        Corresponds to any yardage that is manufactured by the offense.
+        Namely, the following fields:
+        `nfldb.PlayPlayer.passing_yds`,
+        `nfldb.PlayPlayer.rushing_yds`,
+        `nfldb.PlayPlayer.receiving_yds` and
+        `nfldb.PlayPlayer.fumbles_rec_yds`.
+
+        This field is useful when searching for plays by net yardage
+        regardless of how the yards were obtained.
+        
+offense_tds | 
+        Corresponds to any touchdown manufactured by the offense.
+        
+defense_tds | 
+        Corresponds to any touchdown manufactured by the defense.
+        e.g., a pick-6, fumble recovery TD, punt/FG block TD, etc.
+        
