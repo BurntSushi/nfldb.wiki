@@ -132,7 +132,8 @@ rushing_twoptmissed | An unsuccessful rushing two-point conversion.
 rushing_yds | Yards resulting from a rush.
 
 The following fields are derived statistics computed from a combination
-of some of the fields above.
+of some of the fields above. They may be used just like regular fields
+in searching and sorting criteria.
 
 Field | Description
 --- | ---
