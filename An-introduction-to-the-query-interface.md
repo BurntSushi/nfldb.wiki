@@ -118,3 +118,59 @@ where *any one criterion* needs to be matched instead of all of them in the
 criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
 article.)
 
+
+### Mix and match criteria and results
+
+Just because we used the
+[game](http://pdoc.burntsushi.net/nfldb#nfldb.Query.game)
+method to specify criteria doesn't mean we *have* to use the
+[as_games](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_games)
+method to retrieve results. For example, we could do a similar search as 
+before, but get the results as drives:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2013, season_type='Regular', team='NE', week=1)
+for d in q.as_drives():
+    print d
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py 
+[End of Game ] BUF from OWN 20 to OWN 20 (lasted 00:05 - Q4 00:05 to Q4 00:00)
+[Field Goal  ] NE  from OWN 34 to OPP 17 (lasted 04:26 - Q4 04:31 to Q4 00:05)
+[Punt        ] BUF from OPP 42 to OPP 44 (lasted 01:11 - Q3 00:28 to Q4 14:17)
+[End of Half ] NE  from OWN 20 to OWN 20 (lasted 00:34 - Q2 00:34 to Q2 00:00)
+.
+.
+.
+```
+
+(If you're bothered by the order of the drives, see the
+[sorting results](https://github.com/BurntSushi/nfldb/wiki/Sorting-results)
+article.)
+
+Or we could retrieve the results as plays:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2013, season_type='Regular', team='NE', week=1)
+for p in q.as_plays():
+    print p
+```
+
+And the output is:
+
+```bash
+(UNK, N/A, Final) END GAME
+(UNK, N/A, Final) End of game - 4.15 pm
+(BUF, OWN 20, Q4, 1 and 10) (:05) (Shotgun) E.Manuel pass short middle to F.Jackson to BUF 32 for 12 yards. FUMBLES, recovered by BUF-E.Manuel at BUF 29. E.Manuel to BUF 29 for no gain (A.Dennard).
+(NE, OWN 35, Q4) S.Gostkowski kicks 65 yards from NE 35 to end zone, Touchback. Kick through end zone.
+(NE, OPP 17, Q4, 3 and 13) (:09) S.Gostkowski 35 yard field goal is GOOD, Center-D.Aiken, Holder-R.Allen.
+.
+.
+.
+```
+
