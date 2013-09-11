@@ -7,7 +7,8 @@ up to date with current game data. To continue updating your database, you can
 set up a [cronjob](https://wiki.archlinux.org/index.php/Cron#Basic_commands)
 or [schedule a task on 
 Windows](http://windows.microsoft.com/en-us/windows7/schedule-a-task). 
-Alternatively, put it in a loop with a pause after each call:
+Alternatively, put it in a loop with a pause after each call (this only
+works in a Unix-like environment with a bash-like shell):
 
     while true; do
       nfldb-update
