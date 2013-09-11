@@ -220,3 +220,29 @@ Josh Freeman (TB, QB) 4065
 Carson Palmer (ARI, QB) 4018
 ```
 
+Finally, you should try running the `nfldb-update` script:
+
+```bash
+nfldb-update
+```
+
+And this is the output I get at the moment:
+
+```bash
+[andrew@Liger nfldb] nfldb-update 
+Connecting to nfldb... done.
+Setting timezone to UTC... done.
+-------------------------------------------------------------------------------
+STARTING NFLDB UPDATE AT 2013-09-11 22:08:07.225584+00:00
+Locking write access to tables... done.
+Updating season phase, year and week... done.
+FINISHED NFLDB UPDATE AT 2013-09-11 22:08:07.327157+00:00
+-------------------------------------------------------------------------------
+```
+
+Note that you may have different output, particularly if games have been since 
+the SQL database you downloaded was last updated. In order to keep your 
+database up to date with current statistics, please see
+[updating nfldb with real time 
+data](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data).
+
