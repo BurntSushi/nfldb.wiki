@@ -59,7 +59,7 @@ following methods:
 [as_players](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_players) or
 [as_aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_aggregate).
 
-If all is well, then the following should print the first four preseason games 
+If all is well, then the following should print the all of the preseason games 
 of the 2013 season for the Patriots:
 
 ```python
