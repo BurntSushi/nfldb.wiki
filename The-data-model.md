@@ -36,7 +36,10 @@ The data in the `player` table corresponds to information scraped off of roster
 and player profile pages on NFL.com. (In fact, this is the only data in nfldb 
 that is scraped.) NFL.com pages are used so that players can be matched with 
 their statistical data via unique identifiers, rather than having to rely on a 
-fuzzy name matching algorithm.
+fuzzy name matching algorithm. (If you're interested in how the scraping is
+done, please see the
+[nflgame-update-players](https://github.com/BurntSushi/nflgame/blob/master/scripts/nflgame-update-players)
+script in the nflgame repository.)
 
 This data includes players who are no longer playing. In this case, their team 
 is `UNK`. This leads to a nice property of the data in the `player` table: 
