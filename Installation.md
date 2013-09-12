@@ -49,6 +49,10 @@ or someone else can help you as soon as we can.
 If you don't already have PostgreSQL installed on your system, [you will need 
 to install it](https://wiki.postgresql.org/wiki/Detailed_installation_guides).
 
+I have been told that [Russ Brooks provides an excellent guide for setting up 
+PostgreSQL on a 
+Mac](http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x).
+
 
 ### Creating a database
 
