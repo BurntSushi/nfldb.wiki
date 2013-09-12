@@ -12,7 +12,9 @@ objects.
 
 In this article, "aggregating statistics" essentially means "adding 
 player statistics". Namely, given two plays where Tom Brady threw for 5 and 16 
-yards, the aggregation of that would be a single statistic of 21 passing yards.
+yards, the aggregation of that would be a single statistic of 21 passing yards 
+(along with any other statistics accrued by Tom Brady in the plays, including 
+passing attempts, completions, interceptions, sacks, etc.).
 
 The key to aggregate searching is that the regular `game`, `drive`, `play` and 
 `player` methods specify *what to aggregate*, while the `aggregate` method 
