@@ -115,3 +115,11 @@ And the output is:
 ```
 
 
+### Restrictions
+
+At this moment in time, the `sort` method can only be used to sort fields on 
+the results given. For example, if you're retrieving plays, then you can't sort 
+by the
+[start_time](http://pdoc.burntsushi.net/nfldb#nfldb.Game.start_time)
+field on games. It is possible this restriction will be lifted in the future.
+
