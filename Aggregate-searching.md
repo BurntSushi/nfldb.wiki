@@ -209,3 +209,41 @@ On drive 14, Tom Brady went 2/5 for 26 yard(s) with 0 TD(s), 0 INT(s) and was sa
 On drive 15, Tom Brady went 7/7 for 36 yard(s) with 0 TD(s), 0 INT(s) and was sacked 0 time(s).
 ```
 
+We can of course also specify criteria on aggregate statistics. For example, we 
+might only want to look at drives where Tom Brady threw for at least 30 yards 
+combined:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2013, season_type='Regular', week=1, team='NE')
+drives = q.drive(pos_team='NE').sort(('start_time', 'asc')).as_drives()
+
+tpl = 'On drive {drive_num}, Tom Brady went {cmp}/{att} for {yds} yard(s) ' \
+      'with {tds} TD(s), {int} INT(s) and was sacked {sack} time(s).'
+for i, d in enumerate(drives):
+    q = nfldb.Query(db).drive(gsis_id=d.gsis_id, drive_id=d.drive_id)
+    q.player(full_name='Tom Brady')
+    results = q.aggregate(passing_yds__ge=30).as_aggregate()
+    if len(results) == 0:
+        continue
+
+    tfb = results[0]
+    msg = tpl.format(drive_num=i+1, cmp=tfb.passing_cmp, att=tfb.passing_att,
+                     yds=tfb.passing_yds, tds=tfb.passing_tds,
+                     int=tfb.passing_int, sack=tfb.passing_sk)
+    print msg
+```
+
+Which gives us this output instead:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+On drive 1, Tom Brady went 2/5 for 34 yard(s) with 0 TD(s), 0 INT(s) and was sacked 0 time(s).
+On drive 11, Tom Brady went 4/7 for 48 yard(s) with 0 TD(s), 0 INT(s) and was sacked 0 time(s).
+On drive 13, Tom Brady went 2/5 for 51 yard(s) with 0 TD(s), 0 INT(s) and was sacked 1 time(s).
+On drive 15, Tom Brady went 7/7 for 36 yard(s) with 0 TD(s), 0 INT(s) and was sacked 0 time(s).
+```
+
+Note that we need the if statement `if len(results) == 0` since Tom Brady does 
+not throw more than 30 yards in every drive.
+
