@@ -5,7 +5,7 @@ Whether that's only a couple plays, drives, games or seasons is up to you.
 The recommended way to search and retrieve aggregate statistics is by using the
 [aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.aggregate)
 method to specify aggregate search criteria, and the
-[ag_aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_aggregate)
+[as_aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_aggregate)
 method to return aggregated statistics as
 [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer)
 objects.
