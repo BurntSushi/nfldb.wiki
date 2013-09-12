@@ -1,7 +1,7 @@
 No searching interface is complete without the ability to sort and limit the 
 results you get. While this can of course be done in Python, it can be 
 significantly faster to do it in the database for two reasons. Firstly, the 
-database is going to be much faster than Python at ordering data. Secondly,
+database is going to be much faster than Python at sorting data. Secondly,
 limiting results can potentially prevent many unnecessary objects from being 
 created.
 
