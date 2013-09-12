@@ -156,7 +156,7 @@ The `nfldb` Python module should be installed through `pip` from
 It will automatically install dependencies for you (which include `nflgame`,
 `psycopg2`, `pytz` and `enum34`).
 
-Note that that [nfldb's PyPI page](https://pypi.python.org/pypi/nfldb) also 
+Note that [nfldb's PyPI page](https://pypi.python.org/pypi/nfldb) also 
 has a download link to a Windows installer that might work for you if you 
 already have Python installed on your system. However, I don't believe it will
 automatically install dependencies for you. Your best bet, I think, is to get
