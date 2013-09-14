@@ -57,7 +57,9 @@ And enable it to automatically start on boot:
 systemctl enable nfldb
 ```
 
-Note that this needs `daemonize` to be installed on your machine.
+Note that this needs `daemonize` to be installed on your machine. I recommend 
+using `daemonize` with other init systems as well, since `nfldb-update` does 
+not become a Linux daemon on its own.
 
 
 #### A poor man's daemon
