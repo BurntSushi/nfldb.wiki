@@ -85,7 +85,7 @@ However, it is not mandatory to use the query interface. The rest of this
 article will be dedicated to accessing data *without* the query interface (or, 
 at most, with help from the query interface). Since the query interface is 
 meant to be fast and hide the details of writing SQL, this necessarily includes 
-a discussion on performance and sometimes writing some SQL by hand.
+a discussion on performance and sometimes writing SQL by hand.
 
 
 ### Looking up data by primary key
