@@ -30,7 +30,6 @@ def inside(field, stat):
     play yardline + receiving yards determines the field position where
     CJ was tackled.)
     """
-
     cutoff = nfldb.FieldPosition.from_str(field)
     return lambda play: play.yardline.add_yards(getattr(play, stat)) >= cutoff
 plays = filter(inside('OPP 5', 'receiving_yds'), q.as_plays())
