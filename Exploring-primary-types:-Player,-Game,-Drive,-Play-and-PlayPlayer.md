@@ -144,5 +144,10 @@ following table shows all of them.
 
 Type | Relationship | Attribute | Return type
 --- | --- | --- | ---
-[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has | [drives](http://pdoc.burntsushi.net/nfldb#nfldb.Game.drives) | list of [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive)
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [drives](http://pdoc.burntsushi.net/nfldb#nfldb.Game.drives) | list of [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive)
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [plays](http://pdoc.burntsushi.net/nfldb#nfldb.Game.plays) | list of [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Game.play_players) | list of [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer)
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [players](http://pdoc.burntsushi.net/nfldb#nfldb.Game.players) | list of pairs (team_name, [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player)
+
+
 
