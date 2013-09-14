@@ -592,5 +592,24 @@ last code sample:
 play_player.player_id IN ('00-0020531', '00-0026498', '00-0021678', '00-0019596', '00-0026143')
 ```
 
-Then the run time drops down to about `0.133` seconds on my machine.
+Then the run time drops down to about `0.133` seconds on my machine. But of 
+course, this particular optimization also makes using the query interface more 
+performant:
+
+```python
+thebest = ['00-0020531', '00-0026498', '00-0021678', '00-0019596', '00-0026143']
+
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+q.player(player_id=thebest)
+for pp in q.sort('passing_yds').limit(5).as_aggregate():
+    print pp.player_id, pp.passing_yds
+```
+
+Which runs in about `0.16` seconds on my machine. So it's not quite as fast as 
+hand-written SQL, but it's much faster than the `1.3` seconds that we started 
+with.
+
+The moral of the story is to experiment and see what works best for you. But 
+remember, in programming, premature optimization is the root of all evil!
 
