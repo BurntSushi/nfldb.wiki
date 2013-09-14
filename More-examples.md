@@ -26,7 +26,7 @@ def inside(field, stat):
     inside takes a field position and a statistical category, and
     returns a predicate. The predicate takes a play and returns true if
     and only if that play ends inside the field position determined by
-    adding the statistical category to the start of the play. (i.e.,
+    adding the statistical category to the start of the play. (e.g.,
     play yardline + receiving yards determines the field position where
     CJ was tackled.)
     """
