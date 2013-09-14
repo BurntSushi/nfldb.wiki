@@ -52,3 +52,37 @@ class](http://pdoc.burntsushi.net/nfldb#nfldb.Game).
 (Note that attributes starting with an underscore are not part of the public 
 interface and should not be used.)
 
+You can do similar things for the other `as_*` methods of the query interface. 
+The following is a list of all the `as_*` methods with a link to the API 
+documentation for the types of objects they return:
+
+* [as_players](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_players)
+  returns a list of
+  [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player) objects.
+* [as_games](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_games)
+  returns a list of
+  [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) objects.
+* [as_drives](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_drives)
+  returns a list of
+  [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive) objects.
+* [as_plays](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_plays)
+  returns a list of
+  [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play) objects.
+* [as_play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_play_players) 
+  returns a list of 
+  [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) objects.
+* [as_aggregate](http://pdoc.burntsushi.net/nfldb#nfldb.Query.as_aggregate) 
+  returns a list of 
+  [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) objects.
+
+**Whenever you need to access data in the database, the aforementioned methods 
+in the query interface should be the primary means of getting that data**. This 
+is primarily because some of the `as_*` methods (like `as_plays` and 
+`as_aggregate`) are optimized to be fast in the presence of a lot of data.
+
+However, it is not mandatory to use the query interface. The rest of this 
+article will be dedicated to accessing data *without* the query interface (or, 
+at most, with help from the query interface).
+
+
+
