@@ -18,7 +18,7 @@ variables on the following classes:
 [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player).
 But all of the play and player statistics are documented on the
 [statistical
-categories](wiki/Statistical-categories)
+categories](Statistical-categories)
 page to avoid cluttering the API documentation.
 
 
