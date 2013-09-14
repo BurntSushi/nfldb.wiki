@@ -209,3 +209,60 @@ This brings us to our next section.
 
 ### Walking can be slow
 
+It may appear relatively benign to try something like this:
+
+```python
+ne_buf = nfldb.Game.from_id(db, '2013090800')
+for play in ne_buf.plays:
+    print play
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+(BUF, OWN 35, Q1) D.Carpenter kicks 64 yards from BUF 35 to NE 1. L.Blount to NE 14 for 13 yards (D.Searcy).
+(NE, OWN 14, Q1, 1 and 10) (14:56) PENALTY on BUF-M.Dareus, Neutral Zone Infraction, 5 yards, enforced at NE 14 - No Play.
+(NE, OWN 19, Q1, 1 and 5) (14:56) T.Brady pass short right to D.Amendola to NE 29 for 10 yards (J.Rogers). Slant pattern, caught at NE 25, crossing to middle.
+(NE, OWN 29, Q1, 1 and 10) (14:24) S.Ridley up the middle to NE 32 for 3 yards (M.Lawson). Buffalo challenged the runner was down by contact ruling, and the play was Upheld. (Timeout #1.)
+(NE, OWN 32, Q1, 2 and 7) (13:47) (Shotgun) T.Brady pass incomplete short middle to D.Amendola. Thrown wide of receiver at NE 38, crossing from left.
+```
+
+But let's look at the implementation of
+[Game.plays](http://pdoc.burntsushi.net/nfldb#nfldb.Game.plays):
+
+```python
+@property
+def plays(self):
+    """
+    A list of `nfldb.Play` objects in this game. Data is retrieved
+    from the database if it hasn't been already.
+    """
+    plays = []
+    for drive in self.drives:
+        for play in drive.plays:
+            plays.append(play)
+    return plays
+```
+
+The access to `self.drives` executes one query to get all drives for this game. 
+But *for each drive* the
+[Drive.plays](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.plays)
+attribute is accessed, which itself runs a query. Therefore, the number of
+queries in the above code is `1 game * # of drives`. This number can grow 
+*very* quickly if one isn't careful. For example:
+
+```python
+q = nfldb.Query(db)
+games = q.game(season_year=2012, season_type='Regular').as_games()
+for game in games:
+    for play in game.plays:
+        for pp in play.play_players:
+          print pp.player.full_name
+```
+
+Where the total number of queries executed here is equal to `(# of games in 2012 
+season) * (# of drives) * (# of plays) * (# of player stats)`. Which ends up 
+being equal to about ~150,000 queries.
+
+
