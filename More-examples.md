@@ -15,9 +15,8 @@ A nice way to illustrate this is to inspect the obscene number of plays in the
 2012 season where Calvin Johnson was tackled inside the 5 yard line.
 
 ```python
-q = nfldb.Query(db)
-
 # Specify all of CJ's non-scoring receptions in the 2012 regular season.
+q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
 q.player(full_name="Calvin Johnson")
 q.play(receiving_rec=1, receiving_tds=0)
