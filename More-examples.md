@@ -15,10 +15,7 @@ A nice way to illustrate this is to inspect the obscene number of plays in the
 2012 season where Calvin Johnson was tackled inside the 5 yard line.
 
 ```python
-from nfldb import connect, FieldPosition, Query
-
-db = connect()
-q = Query(db)
+q = nfldb.Query(db)
 
 # Specify all of CJ's non-scoring receptions in the 2012 regular season.
 q.game(season_year=2012, season_type='Regular')
@@ -31,7 +28,7 @@ q.play(receiving_rec=1, receiving_tds=0)
 # category to the start of the play. (i.e., play yardline + receiving yards
 # determines the field position where CJ was tackled.)
 def inside(field, stat):
-    cutoff = FieldPosition.from_str(field)
+    cutoff = nfldb.FieldPosition.from_str(field)
     return lambda play: play.yardline.add_yards(getattr(play, stat)) >= cutoff
 plays = filter(inside('OPP 5', 'receiving_yds'), q.as_plays())
 
@@ -52,4 +49,7 @@ And the output is:
 (DET, OPP 28, Q4, 1 and 10) (11:59) (Shotgun) M.Stafford pass deep middle to C.Johnson to MIN 3 for 25 yards (Team). PENALTY on MIN-J.Brinkley, Unnecessary Roughness, 2 yards, enforced at MIN 3.
 (DET, OPP 12, Q2, 1 and 10) (13:37) (Shotgun) M.Stafford pass short left to C.Johnson to ARI 1 for 11 yards (R.Johnson).
 ```
+
+Note that the `inside` function written above is higher-order. You should be 
+able to copy it and use it as-in in your programs.
 
