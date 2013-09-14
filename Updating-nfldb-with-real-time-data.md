@@ -3,21 +3,59 @@ Whenever you want to update your database, run the following command:
     nfldb-update
 
 After it terminates, if there were no errors, your database will be completely 
-up to date with current game data. To continue updating your database, you can 
-set up a [cronjob](https://wiki.archlinux.org/index.php/Cron#Basic_commands)
-or [schedule a task on 
-Windows](http://windows.microsoft.com/en-us/windows7/schedule-a-task). 
-Alternatively, put it in a loop with a pause after each call (this only
-works in a Unix-like environment with a bash-like shell):
+up to date with current game data. If you want to continuously update nfldb at 
+some interval, then you can use the `--interval` flag:
 
-    while true; do
-      nfldb-update
-      sleep 15
-    done
+    nfldb-update --interval 30
 
-Which runs `nfldb-update` in 15 second intervals. Doing it any faster than this 
-is wasteful, since the data source on NFL.com is only updated (roughly) every 
-15 seconds.
+Which will run the update routine every 30 seconds in an infinite loop. The 
+only way to stop this process is by sending a `TERM` signal to the process 
+(i.e., pressing `Ctrl-C` in a terminal).
+
+
+### Run as a daemon
+
+On my system, I run `nfldb-update --interval 30` as a daemon. (A daemon is just 
+a long running process that executes in the background.) The advantage to 
+running it as a daemon is that it's easy to start and stop, and have it 
+automatically execute when you boot your machine.
+
+Unfortunately, running a custom program as a daemon can vary depending on your 
+distribution. I'll get it started with giving an example for `systemd`. If you 
+get it working with a different init system, please add it below.
+
+
+#### Systemd
+
+I've put this in a file called `/etc/systemd/system/nfldb.service`:
+
+```
+[Unit]
+Description=nfldb script to update the nfldb database
+After=network.target
+
+[Service]
+Type=forking
+ExecStart=/usr/bin/daemonize -u {LINUX_USER} -e /path/to/nfldb-update.log /full/path/to/nfldb-update --interval 30
+ExecStop=/bin/kill $MAINPID
+
+[Install]
+WantedBy=multi-user.target
+```
+
+You can then start, stop and restart it with the following commands:
+
+```bash
+systemctl start nfldb
+systemctl stop nfldb
+systemctl restart nfldb
+```
+
+And enable it to automatically start on boot:
+
+```bash
+systemctl enable nfldb
+```
 
 
 ### The grimy details
