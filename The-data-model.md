@@ -22,7 +22,7 @@ There are only 7 tables in the database. Here is a brief description of each:
 You can get an overview of the entire database and the relationships between 
 each table with the
 [Entity-Relationship (ER) 
-diagrams](https://github.com/BurntSushi/nfldb/wiki/The-data-model#er-diagrams)
+diagrams](wiki/The-data-model#er-diagrams)
 section of this page.
 
 The rest of this page describes the data stored in the database with SQL
@@ -59,7 +59,7 @@ Similarly, you could get every player currently on a roster by using
 
 Whether the data in the `player` table is current or not depends on how quickly 
 NFL.com updates their data and whether you're [updating your 
-database](https://github.com/BurntSushi/nfldb/wiki/Updating-nfldb-with-real-time-data)
+database](wiki/Updating-nfldb-with-real-time-data)
 frequently. In my experience, NFL.com's data can be slow to update during the 
 offseason, but is relatively quick during the season.
 
@@ -168,7 +168,7 @@ drive.
 Note that the ER diagrams do not contain derived fields. You can see 
 documentation for each statistical category (including derived fields) on the
 [statistical 
-categories](https://github.com/BurntSushi/nfldb/wiki/Statistical-categories) 
+categories](wiki/Statistical-categories) 
 page.
 
 There are two ER diagrams. The first is a condensed version that omits many of 
@@ -182,7 +182,7 @@ The second is a full ER diagram, with all of the statistical categories:
 [![Full ER diagram for nfldb](http://burntsushi.net/stuff/nfldb/nfldb.png)](http://burntsushi.net/stuff/nfldb/nfldb.pdf)
 
 If you're curious, the above ER diagrams are automatically generated with the
-[nfldb-write-erwiz](https://github.com/BurntSushi/nfldb/blob/master/scripts/nfldb-write-erwiz)
+[nfldb-write-erwiz](blob/master/scripts/nfldb-write-erwiz)
 script using [erwiz](http://erwiz.de). If you'd like to use erwiz for your 
 own projects, I [host its documentation with 
 examples](http://burntsushi.net/stuff/erwiz) since I was unable to find it 

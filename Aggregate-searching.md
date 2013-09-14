@@ -28,7 +28,7 @@ method is the **only way to retrieve results**. If you use any of the other
 
 Enough blabbering, let's take a look at an example. Say we want to see who 
 throws for the most yards on third down. We can use what we learned in the
-[sorting](https://github.com/BurntSushi/nfldb/wiki/Sorting-results)
+[sorting](wiki/Sorting-results)
 article to limit the number of results:
 
 ```python
