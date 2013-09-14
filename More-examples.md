@@ -4,7 +4,7 @@ in the other tutorial articles.
 
 ### Contents
 
-* [Filtering plays based on where they end](#filtering-plays-based-on-where-they-end)
+* [Filtering plays based on where they end](./#filtering-plays-based-on-where-they-end)
 
 
 ### Filtering plays based on where they end
