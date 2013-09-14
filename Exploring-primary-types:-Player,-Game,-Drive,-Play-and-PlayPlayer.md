@@ -97,4 +97,52 @@ or haven't
 you should do so now. In particular, pay attention to the relationships modeled 
 in the ER diagrams.
 
+The relationships modeled in the ER diagram imply a *hierarchy* of data between 
+entities. For example, games contain drives, drives contain plays. The reverse 
+is also true: each play belongs to a drive and each drive belongs to a game.
+
+There are other hierarchies too. For example, a play contains zero or more 
+player statistics where each player statistic corresponds to a single player. 
+Said differently, each play contains zero or more players.
+
+All of these relationships are manifest in the attributes of the types 
+described earlier. For example, if you have a `Game` object, then you can
+access the drives of that game via the
+[drives](http://pdoc.burntsushi.net/nfldb#nfldb.Game.drives)
+attribute:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2013, season_type='Regular', week=1, team='NE')
+ne_buf = q.as_games()[0]
+for drive in ne_buf.drives:
+    print drive
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+[Punt        ] NE  from OWN 14 to OPP 44 (lasted 02:55 - Q1 15:00 to Q1 12:05)
+[Fumble      ] BUF from OWN 10 to OWN 11 (lasted 00:32 - Q1 12:05 to Q1 11:33)
+[Touchdown   ] NE  from OPP 16 to OPP 9  (lasted 00:47 - Q1 11:33 to Q1 10:46)
+...
+```
+
+The `drives` attribute is implemented as a
+[Python property](http://docs.python.org/2/library/functions.html#property),
+which means that accessing it actually calls a method, but that fact is hidden 
+from you. Namely, it would be very expensive to populate *every* game object 
+with every drive every time a game object is created. Instead, the `drives` 
+property will fetch drives from the database *only when it is first accessed*. 
+Therefore, if you never need the drives for a particular game, you don't need 
+to pay the cost of fetching them.
+
+As you might have guessed, `drives` is not the only property like this. There 
+are many others that are designed to let you walk the hierarchy of data. The 
+following table shows all of them.
+
+Type | Relationship | Attribute | Return type
+--- | --- | --- | ---
+[Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has | [drives](http://pdoc.burntsushi.net/nfldb#nfldb.Game.drives) | list of [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive)
 
