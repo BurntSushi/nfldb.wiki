@@ -35,7 +35,7 @@ users. I wholeheartedly welcome contributions to make this guide more Windows
 
 If you run into any kind of trouble while trying to get nfldb installed, please 
 [open a new issue on nfldb's issue 
-tracker](issues/new). If you're thinking, 
+tracker](../issues/new). If you're thinking, 
 "I'm not sure if this belongs on an issue tracker..." then my answer to you is: 
 "Yes it does! Post it!" Not only does it help me stay organized, but it 
 benefits others that come after you who run into similar problems.
