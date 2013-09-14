@@ -88,6 +88,35 @@ meant to be fast and hide the details of writing SQL, this necessarily includes
 a discussion on performance and sometimes writing some SQL by hand.
 
 
+### Looking up data by primary key
+
+Sometimes you just want to examine a particular data point like a single game. 
+Each primary type in nfldb comes with a `from_id` static function that allows 
+you to fetch a single row from the corresponding table by using its primary key 
+identifier.
+
+For example, for games, you can use the
+[Game.from_id](http://pdoc.burntsushi.net/nfldb#nfldb.Game.from_id)
+function to retrieve one game using its GSIS identifier:
+
+```python
+ne_buf = nfldb.Game.from_id(db, '2013090800')
+print ne_buf
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+Regular 2013 week 1 on 09/08 at 01:00PM, NE (23) at BUF (21)
+```
+
+Note that each of the `from_id` functions takes a database and a value 
+corresponding to a row's primary key value. For example, for drives, the 
+primary key is the combination of the GSIS identifier and the drive sequence 
+number.
+
+
 ### Walking the hierarchy of data
 
 If you haven't read the
@@ -264,5 +293,21 @@ for game in games:
 Where the total number of queries executed here is equal to `(# of games in 2012 
 season) * (# of drives) * (# of plays) * (# of player stats)`. Which ends up 
 being equal to about ~150,000 queries.
+
+The simple solution to this problem is to be careful when traversing the 
+hierarchy of data manually *when dealing with large data sets*. On small 
+amounts of data (say, for a week's worth of games), you probably don't have to 
+be too careful depending on your constraints.
+
+Of course, the other solution is to just use the query interface, which 
+naturally avoids queries in loops by allowing you to search the database 
+without walking the hierarchy of data.
+
+
+### Squeezing the juice with SQL
+
+When you really need it, you can drop down into SQL to make things go faster. 
+Typically, this is done when you have more specific needs than what the query 
+interface gives you (or the hierarchy attributes).
 
 
