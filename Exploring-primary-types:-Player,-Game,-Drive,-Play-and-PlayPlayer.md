@@ -580,7 +580,7 @@ for pp in players:
 
 And this provides exactly the same output as above, except it runs in `0.2` 
 seconds on machine (versus `1.3` seconds when using the query interface). The 
-fact that we're only aggregating `passing_yds` saves a ton of time wasted on 
+fact that we're only aggregating `passing\_yds` saves a ton of time wasted on 
 aggregating a whole bunch of other categories that are never used.
 
 You can go even faster than this by restricting the rows to a particular player 
