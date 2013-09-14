@@ -165,7 +165,16 @@ from you. Namely, it would be very expensive to populate *every* game object
 with every drive every time a game object is created. Instead, the `drives` 
 property will fetch drives from the database *only when it is first accessed*. 
 Therefore, if you never need the drives for a particular game, you don't need 
-to pay the cost of fetching them.
+to pay the cost of fetching them. Of particular note is that the cost is only 
+paid *once* for each object. So if you do:
+
+```python
+drives = game.drives
+again = game.drives
+```
+
+then only the first access of `game.drives` will query the database. Subsequent 
+accesses will return the same data immediately from a cache.
 
 As you might have guessed, `drives` is not the only property like this. There 
 are many others that are designed to let you walk the hierarchy of data. The 
