@@ -97,7 +97,7 @@ be inserted in your `nfldb` database by running the `nfldb-update` command.
 **Warning**: `nfldb-update` can be run on **any** database, including
 an empty one; however, you should not initially load your database with
 `nfldb-update` since it will be very slow. Instead, please refer to the
-[installation](wiki/Installation)
+[installation](Installation)
 guide for details on how to setup your database.
 
 Running `nfldb-update` on a populated database **will only update data that has 

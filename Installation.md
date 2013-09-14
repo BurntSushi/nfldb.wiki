@@ -249,5 +249,5 @@ Note that you may have different output, particularly if games have been played
 since the SQL database you downloaded was last updated. In order to keep your 
 database up to date with current statistics, please see
 [updating nfldb with real time 
-data](wiki/Updating-nfldb-with-real-time-data).
+data](Updating-nfldb-with-real-time-data).
 
