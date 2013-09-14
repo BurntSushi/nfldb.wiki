@@ -31,7 +31,7 @@ def inside(field, stat):
     CJ was tackled.)
     """
     cutoff = nfldb.FieldPosition.from_str(field)
-    return lambda play: play.yardline.add_yards(getattr(play, stat)) >= cutoff
+    return lambda play: play.yardline + getattr(play, stat) >= cutoff
 plays = filter(inside('OPP 5', 'receiving_yds'), q.as_plays())
 
 for p in plays:

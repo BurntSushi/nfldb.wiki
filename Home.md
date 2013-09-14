@@ -19,6 +19,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Disjunctive criteria](https://github.com/BurntSushi/nfldb/wiki/Disjunctive-criteria)
     * [Aggregate searching](https://github.com/BurntSushi/nfldb/wiki/Aggregate-searching)
     * [More examples](https://github.com/BurntSushi/nfldb/wiki/More-examples)
+    * [More examples](More-examples)
 * Watching videos of plays
     * [Downloading footage](https://github.com/BurntSushi/nfldb/wiki/Downloading-footage)
     * [Watching plays with nflvid](https://github.com/BurntSushi/nfldb/wiki/Watching-plays-with-nflvid)
