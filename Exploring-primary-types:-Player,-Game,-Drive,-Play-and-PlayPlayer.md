@@ -44,3 +44,11 @@ attributes:
 'season_year', 'start_time', 'time_inserted', 'time_updated', 'week', 'winner']
 ```
 
+While the `dir` function is useful for such things, nfldb has comprehensive API 
+documentation that includes instance variables like `day_of_week` or 
+`home_team`. You can view documentation for each attribute in the
+[documentation for the Game 
+class](http://pdoc.burntsushi.net/nfldb#nfldb.Game).
+(Note that attributes starting with an underscore are not part of the public 
+interface and should not be used.)
+
