@@ -356,9 +356,9 @@ gsis_id = '2013090800'  # the NE @ BUF 2013 season opener
 drives = []
 with nfldb.Tx(db) as cursor:
     cursor.execute('''
-        SELECT %s FROM drive WHERE gsis_id = %s
+        SELECT %s FROM drive WHERE gsis_id = %%s
         ORDER BY start_time ASC, drive_id ASC
-    ''' % (nfldb.select_columns(nfldb.Drive), '%s'), (gsis_id,))
+    ''' % nfldb.select_columns(nfldb.Drive), (gsis_id,))
     for row in cursor.fetchall():
         drives.append(nfldb.Drive.from_row(db, row))
 
