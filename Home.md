@@ -9,10 +9,10 @@ If you need any help or have found a bug, please
 tracker](issues/new) or join us at
 our IRC channel `#nflgame` on FreeNode.
 
-* Installation and maintenance
+* **Installation and maintenance**
     * [Installation](wiki/Installation)
     * [Updating nfldb with real time data](wiki/Updating-nfldb-with-real-time-data)
-* Searching the database
+* **Searching the database**
     * [The data model](wiki/The-data-model)
     * [An introduction to the query interface](wiki/An-introduction-to-the-query-interface)
     * [Sorting results](wiki/Sorting-results)
@@ -21,8 +21,8 @@ our IRC channel `#nflgame` on FreeNode.
     * [Aggregate searching](wiki/Aggregate-searching)
     * [Breaking the shackles of the query interface with nfldb's types](wiki/Breaking-the-shackles-of-the-query-interface-with-nfldb's-types)
     * [More examples](wiki/More-examples)
-* Watching videos of plays
+* **Watching videos of plays**
     * [Downloading footage](wiki/Downloading-footage)
     * [Watching plays with nflvid](wiki/Watching-plays-with-nflvid)
-* Reference
+* **Reference**
     * [Statistical categories](wiki/Statistical-categories)
