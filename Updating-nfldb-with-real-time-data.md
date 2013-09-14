@@ -84,8 +84,7 @@ killall nfldb-update
 Killing the `nfldb-update` script is perfectly safe. Even if it's in the middle 
 of updating the database, the current transaction will fail and no changes will 
 be made to the database. In other words, assuming there are no relevant bugs in 
-nfldb code, it is impossible to corrupt your database by killing 
-`nfldb-update`.
+nfldb, it is impossible to corrupt your database by killing `nfldb-update`.
 
 Alternatively, you can run `nfldb-update` in a GNU Screen session.
 
