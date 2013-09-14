@@ -299,7 +299,10 @@ for game in games:
 
 Where the total number of queries executed here is equal to `(# of games in 2012 
 season) * (# of drives) * (# of plays) * (# of player stats)`. Which ends up 
-being about ~150,000 queries.
+being about ~150,000 queries. You might be willing to pay for that on a local 
+machine (the above code takes about 1 minute on mine), but if you're querying a 
+remote database, the network latency is likely going to make it unfeasible to 
+run the above code.
 
 The simple solution to this problem is to be careful when traversing the 
 hierarchy of data manually *when dealing with large data sets*. On small 
