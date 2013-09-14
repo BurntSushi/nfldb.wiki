@@ -26,7 +26,7 @@ page to avoid cluttering the API documentation.
 
 Before we can use the Query class, we first need to connect to the nfldb 
 database. If you've followed the [installation 
-instructions](wiki/Installation) 
+instructions](Installation) 
 successfully, then the following Python program should run successfully:
 
 ```python
@@ -115,7 +115,7 @@ And you'll get the exact same output. This is because the Query class
 satisfied for a result to be included*. (You can read about specifying criteria 
 where *any one criterion* needs to be matched instead of all of them in the
 [disjunctive 
-criteria](wiki/Disjunctive-criteria)
+criteria](Disjunctive-criteria)
 article.)
 
 
@@ -147,7 +147,7 @@ And the output is:
 ```
 
 (If you're bothered by the order of the drives, see the
-[sorting results](wiki/Sorting-results)
+[sorting results](Sorting-results)
 article.)
 
 Or we could retrieve the results as plays:
@@ -183,7 +183,7 @@ for g in q.as_games():
 
 (Note that the `offense_tds` field is actually a derived field and not part of 
 the nfldb database schema. It is documented on the
-[statistical categories](wiki/Statistical-categories)
+[statistical categories](Statistical-categories)
 page.)
 
 And the output of the above code is:
@@ -278,8 +278,8 @@ of results, and how to use comparison operators for broader searching.
 While this is enough to get you started, there are a few follow up articles 
 that go more in depth with some features:
 
-* [Sorting results](wiki/Sorting-results)
-* [Disjunctive criteria](wiki/Disjunctive-criteria)
-* [Aggregate searching](wiki/Aggregate-searching)
-* [More examples](wiki/More-examples)
+* [Sorting results](Sorting-results)
+* [Disjunctive criteria](Disjunctive-criteria)
+* [Aggregate searching](Aggregate-searching)
+* [More examples](More-examples)
 
