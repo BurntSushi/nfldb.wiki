@@ -299,7 +299,7 @@ for game in games:
 
 Where the total number of queries executed here is equal to `(# of games in 2012 
 season) * (# of drives) * (# of plays) * (# of player stats)`. Which ends up 
-being equal to about ~150,000 queries.
+being about ~150,000 queries.
 
 The simple solution to this problem is to be careful when traversing the 
 hierarchy of data manually *when dealing with large data sets*. On small 
