@@ -319,4 +319,142 @@ When you really need it, you can drop down into SQL to make things go faster.
 Typically, this is done when you have more specific needs than what the query 
 interface gives you (or the hierarchy attributes).
 
+While you are probably very tired of the example showing the top quaterbacks 
+by passing yards, it is once again instructive. Once more, here's the code with 
+player names replaced with their identifiers to avoid a query inside the loop:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+for pp in q.sort('passing_yds').limit(5).as_aggregate():
+    print pp.player_id, pp.passing_yds
+```
+
+And the output:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+00-0020531 5177
+00-0026498 4965
+00-0021678 4903
+00-0019596 4799
+00-0026143 4719
+```
+
+On my system, despite the small result set, it takes about `1.3` seconds to 
+complete. While the time it takes for the results to be returned is due to 
+various things (like the size of the data to aggregate or the number of 
+conditions to check), we can at least take a look at the actual aggregate 
+query for the above code:
+
+```sql
+SELECT
+  play_player.player_id,
+  SUM(play_player.defense_ast) AS defense_ast, 
+  SUM(play_player.defense_ffum) AS defense_ffum,
+  SUM(play_player.defense_fgblk) AS defense_fgblk,
+  SUM(play_player.defense_frec) AS defense_frec, 
+  SUM(play_player.defense_frec_tds) AS defense_frec_tds, 
+  SUM(play_player.defense_frec_yds) AS defense_frec_yds, 
+  SUM(play_player.defense_int) AS defense_int,
+  SUM(play_player.defense_int_tds) AS defense_int_tds,
+  SUM(play_player.defense_int_yds) AS defense_int_yds, 
+  SUM(play_player.defense_misc_tds) AS defense_misc_tds, 
+  SUM(play_player.defense_misc_yds) AS defense_misc_yds, 
+  SUM(play_player.defense_pass_def) AS defense_pass_def, 
+  SUM(play_player.defense_puntblk) AS defense_puntblk, 
+  SUM(play_player.defense_qbhit) AS defense_qbhit,
+  SUM(play_player.defense_safe) AS defense_safe,
+  SUM(play_player.defense_sk) AS defense_sk, 
+  SUM(play_player.defense_sk_yds) AS defense_sk_yds,
+  SUM(play_player.defense_tkl) AS defense_tkl,
+  SUM(play_player.defense_tkl_loss) AS defense_tkl_loss, 
+  SUM(play_player.defense_tkl_loss_yds) AS defense_tkl_loss_yds, 
+  SUM(play_player.defense_tkl_primary) AS defense_tkl_primary, 
+  SUM(play_player.defense_xpblk) AS defense_xpblk, 
+  SUM(play_player.fumbles_forced) AS fumbles_forced, 
+  SUM(play_player.fumbles_lost) AS fumbles_lost, 
+  SUM(play_player.fumbles_notforced) AS fumbles_notforced, 
+  SUM(play_player.fumbles_oob) AS fumbles_oob,
+  SUM(play_player.fumbles_rec) AS fumbles_rec,
+  SUM(play_player.fumbles_rec_tds) AS fumbles_rec_tds, 
+  SUM(play_player.fumbles_rec_yds) AS fumbles_rec_yds, 
+  SUM(play_player.fumbles_tot) AS fumbles_tot,
+  SUM(play_player.kicking_all_yds) AS kicking_all_yds,
+  SUM(play_player.kicking_downed) AS kicking_downed, 
+  SUM(play_player.kicking_fga) AS kicking_fga,
+  SUM(play_player.kicking_fgb) AS kicking_fgb,
+  SUM(play_player.kicking_fgm) AS kicking_fgm, 
+  SUM(play_player.kicking_fgm_yds) AS kicking_fgm_yds, 
+  SUM(play_player.kicking_fgmissed) AS kicking_fgmissed, 
+  SUM(play_player.kicking_fgmissed_yds) AS kicking_fgmissed_yds, 
+  SUM(play_player.kicking_i20) AS kicking_i20,
+  SUM(play_player.kicking_rec) AS kicking_rec,
+  SUM(play_player.kicking_rec_tds) AS kicking_rec_tds, 
+  SUM(play_player.kicking_tot) AS kicking_tot,
+  SUM(play_player.kicking_touchback) AS kicking_touchback,
+  SUM(play_player.kicking_xpa) AS kicking_xpa,
+  SUM(play_player.kicking_xpb) AS kicking_xpb,
+  SUM(play_player.kicking_xpmade) AS kicking_xpmade,
+  SUM(play_player.kicking_xpmissed) AS kicking_xpmissed, 
+  SUM(play_player.kicking_yds) AS kicking_yds,
+  SUM(play_player.kickret_fair) AS kickret_fair,
+  SUM(play_player.kickret_oob) AS kickret_oob, 
+  SUM(play_player.kickret_ret) AS kickret_ret,
+  SUM(play_player.kickret_tds) AS kickret_tds,
+  SUM(play_player.kickret_touchback) AS kickret_touchback, 
+  SUM(play_player.kickret_yds) AS kickret_yds,
+  SUM(play_player.passing_att) AS passing_att,
+  SUM(play_player.passing_cmp) AS passing_cmp, 
+  SUM(play_player.passing_cmp_air_yds) AS passing_cmp_air_yds, 
+  SUM(play_player.passing_incmp) AS passing_incmp, 
+  SUM(play_player.passing_incmp_air_yds) AS passing_incmp_air_yds, 
+  SUM(play_player.passing_int) AS passing_int,
+  SUM(play_player.passing_sk) AS passing_sk,
+  SUM(play_player.passing_sk_yds) AS passing_sk_yds, 
+  SUM(play_player.passing_tds) AS passing_tds,
+  SUM(play_player.passing_twopta) AS passing_twopta,
+  SUM(play_player.passing_twoptm) AS passing_twoptm, 
+  SUM(play_player.passing_twoptmissed) AS passing_twoptmissed, 
+  SUM(play_player.passing_yds) AS passing_yds,
+  SUM(play_player.punting_blk) AS punting_blk,
+  SUM(play_player.punting_i20) AS punting_i20, 
+  SUM(play_player.punting_tot) AS punting_tot,
+  SUM(play_player.punting_touchback) AS punting_touchback,
+  SUM(play_player.punting_yds) AS punting_yds, 
+  SUM(play_player.puntret_downed) AS puntret_downed, 
+  SUM(play_player.puntret_fair) AS puntret_fair,
+  SUM(play_player.puntret_oob) AS puntret_oob,
+  SUM(play_player.puntret_tds) AS puntret_tds,
+  SUM(play_player.puntret_tot) AS puntret_tot,
+  SUM(play_player.puntret_touchback) AS puntret_touchback,
+  SUM(play_player.puntret_yds) AS puntret_yds, 
+  SUM(play_player.receiving_rec) AS receiving_rec,
+  SUM(play_player.receiving_tar) AS receiving_tar,
+  SUM(play_player.receiving_tds) AS receiving_tds, 
+  SUM(play_player.receiving_twopta) AS receiving_twopta, 
+  SUM(play_player.receiving_twoptm) AS receiving_twoptm, 
+  SUM(play_player.receiving_twoptmissed) AS receiving_twoptmissed, 
+  SUM(play_player.receiving_yac_yds) AS receiving_yac_yds, 
+  SUM(play_player.receiving_yds) AS receiving_yds,
+  SUM(play_player.rushing_att) AS rushing_att,
+  SUM(play_player.rushing_loss) AS rushing_loss, 
+  SUM(play_player.rushing_loss_yds) AS rushing_loss_yds, 
+  SUM(play_player.rushing_tds) AS rushing_tds,
+  SUM(play_player.rushing_twopta) AS rushing_twopta,
+  SUM(play_player.rushing_twoptm) AS rushing_twoptm, 
+  SUM(play_player.rushing_twoptmissed) AS rushing_twoptmissed, 
+  SUM(play_player.rushing_yds) AS rushing_yds,
+  SUM(play_player.passing_yds + play_player.rushing_yds
+      + play_player.receiving_yds + play_player.fumbles_rec_yds) AS offense_yds,
+  SUM(play_player.passing_tds + play_player.receiving_tds
+      + play_player.rushing_tds + play_player.fumbles_rec_tds) AS offense_tds,
+  SUM(play_player.defense_frec_tds + play_player.defense_int_tds
+      + play_player.defense_misc_tds) AS defense_tds
+FROM play_player
+LEFT JOIN game ON play_player.gsis_id = game.gsis_id
+WHERE game.season_type = 'Regular' AND game.season_year = 2012
+GROUP BY play_player.player_id
+ORDER BY passing_yds DESC LIMIT 5
+```
 
