@@ -20,7 +20,7 @@ print type(games[0])
 
 And the output is:
 
-```
+```bash
 [andrew@Liger nflgame] python2 scratch.py
 <class 'nfldb.types.Game'>
 ```
