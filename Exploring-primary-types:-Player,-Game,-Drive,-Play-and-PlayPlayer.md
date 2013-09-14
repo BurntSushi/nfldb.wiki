@@ -78,11 +78,23 @@ documentation for the types of objects they return:
 **Whenever you need to access data in the database, the aforementioned methods 
 in the query interface should be the primary means of getting that data**. This 
 is primarily because some of the `as_*` methods (like `as_plays` and 
-`as_aggregate`) are optimized to be fast in the presence of a lot of data.
+`as_aggregate`) are optimized to be fast in the presence of a lot of data. 
+Also, I believe the query interface is convenient for common use cases.
 
 However, it is not mandatory to use the query interface. The rest of this 
 article will be dedicated to accessing data *without* the query interface (or, 
-at most, with help from the query interface).
+at most, with help from the query interface). Since the query interface is 
+meant to be fast and hide the details of writing SQL, this necessarily includes 
+a discussion on performance and sometimes writing some SQL by hand.
 
+
+### Walking the hierarchy of data
+
+If you haven't read the
+[article describing the data model](The-data-model)
+or haven't
+[perused the entity-relationship diagrams](The-data-model#er-diagrams),
+you should do so now. In particular, pay attention to the relationships modeled 
+in the ER diagrams.
 
 
