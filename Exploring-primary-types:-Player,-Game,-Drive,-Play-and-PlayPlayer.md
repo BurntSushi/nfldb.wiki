@@ -611,5 +611,5 @@ hand-written SQL, but it's much faster than the `1.3` seconds that we started
 with.
 
 The moral of the story is to experiment and see what works best for you. But 
-remember, in programming, premature optimization is the root of all evil!
+remember, in programming, premature optimization is the root of all evil.
 
