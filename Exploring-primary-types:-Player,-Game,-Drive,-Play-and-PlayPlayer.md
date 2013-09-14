@@ -156,4 +156,56 @@ Type | Relationship | Attribute | Return type
 [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to a | [play](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.play) | a [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
 [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to a | [player](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.player) | a [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player)
 
+This sort of access is particularly useful when you want to see the context of 
+some statistics. For example, you've undoubtedly seen my example for computing 
+the top quarterbacks in a season by passing yards:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+for pp in q.sort('passing_yds').limit(5).as_aggregate():
+    print pp.player, pp.passing_yds
+```
+
+Since `as_aggregate` returns a list of `PlayPlayer` objects, we can use the 
+`player` attribute to access data about the player that recorded those 
+statistics. In this case, `pp.player` is a `Player` which has all available 
+meta data on the player in `pp`. e.g., `pp.player.full_name` is the player's 
+full name.
+
+But this example serves as a cautionary tale for two reasons. Firstly, you 
+might try using the `play` attribute here:
+
+```python
+q = nfldb.Query(db)
+q.game(season_year=2012, season_type='Regular')
+for pp in q.sort('passing_yds').limit(5).as_aggregate():
+    print pp.player, pp.passing_yds
+```
+
+But this outputs:
+
+```bash
+[andrew@Liger nflgame] python2 scratch.py
+None 5177
+None 4965
+None 4903
+None 4799
+None 4719
+```
+
+Why? Because the `PlayPlayer` type is being abused to contain aggregate 
+statistics **from multiple plays**. Therefore, the notion of it belonging to a 
+single play no longer exists. (It remains to be seen whether this break in 
+abstraction is worthy.)
+
+The second cautionary tale here is that each access of the `player` attribute 
+on distinct `PlayPlayer` objects is guaranteed to run a single SQL query. In a 
+small loop, this is no big deal. But if you have a few hundred or a thousand 
+results, you might start seeing a slow down.
+
+This brings us to our next section.
+
+
+### Walking can be slow
 
