@@ -141,9 +141,7 @@ access the drives of that game via the
 attribute:
 
 ```python
-q = nfldb.Query(db)
-q.game(season_year=2013, season_type='Regular', week=1, team='NE')
-ne_buf = q.as_games()[0]
+ne_buf = nfldb.Game.from_id(db, '2013090800')
 for drive in ne_buf.drives:
     print drive
 ```
