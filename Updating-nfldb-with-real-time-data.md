@@ -73,7 +73,13 @@ nohup nfldb-update --interval 30 > /path/to/nfldb-update.log 2>&1 &
 ```
 
 This will run `nfldb-update` in the background and log its stdout and stderr
-to `/path/to/nfldb-update.log`.
+to `/path/to/nfldb-update.log`. You may close your terminal after running the 
+above command without the program stopping. The only way to stop it from 
+running is to kill it:
+
+```bash
+killall nfldb-update
+```
 
 Alternatively, you can run `nfldb-update` in a GNU Screen session.
 
