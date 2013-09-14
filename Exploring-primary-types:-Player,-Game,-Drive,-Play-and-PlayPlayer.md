@@ -376,12 +376,19 @@ And the output is:
 ...
 ```
 
-There are two important things to note in the above code. Firstly, we generate 
-the columns to select automatically by using the
+There are three important things to note in the above code. Firstly, we 
+generate the columns to select automatically by using the
 [select_columns](http://pdoc.burntsushi.net/nfldb#nfldb.select_columns)
 function. This ensures that all of the necessary information to construct a 
-`Drive` is included in each row. Secondly, we select drives in a particular by 
-searching for drives belonging to a particular `gsis_id`.
+`Drive` is included in each row. Secondly, we select drives in a particular 
+game by searching for drives belonging to a particular `gsis_id`. Thirdly and
+finally, we use the
+[Drive.from_row](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.from_row)
+function to construct a `Drive` from a SQL result row. This function is
+strictly a convenience and is a thin wrapper around the actual `Drive`
+[constructor method](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.__init__).
+You may use the constructor method yourself, particularly when you want to
+change the columns you select.
 
 Note that dropping down into SQL means that you need to deal with the 
 `psycopg2` module directly (which is a popular PostgreSQL driver for Python).
