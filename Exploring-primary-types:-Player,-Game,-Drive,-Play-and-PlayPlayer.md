@@ -589,8 +589,7 @@ example, add the following to the `WHERE` clause of the SQL query in the
 last code sample:
 
 ```sql
-play_player.player_id IN ('00-0020531', '00-0026498', '00-0021678',
-                          '00-0019596', '00-0026143')
+play_player.player_id IN ('00-0020531', '00-0026498', '00-0021678', '00-0019596', '00-0026143')
 ```
 
 Then the run time drops down to about `0.133` seconds on my machine.
