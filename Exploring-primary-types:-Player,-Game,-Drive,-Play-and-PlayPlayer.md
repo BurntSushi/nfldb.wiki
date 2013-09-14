@@ -313,11 +313,93 @@ naturally avoids queries in loops by allowing you to search the database
 without walking the hierarchy of data.
 
 
-### Squeezing the juice with SQL
+### Using regular SQL queries with nfldb's types
 
 When you really need it, you can drop down into SQL to make things go faster. 
 Typically, this is done when you have more specific needs than what the query 
 interface gives you (or the hierarchy attributes).
+
+The nice thing is that there are simple examples of doing this in nfldb 
+already! For example, let's look at the implementation of the
+[Game.drives](http://pdoc.burntsushi.net/nfldb#nfldb.Game.drives)
+attribute, which fetches a list of drives from the database:
+
+```python
+@property
+def drives(self):
+    """
+    A list of `nfldb.Drive`s for this game. They are automatically
+    loaded from the database if they haven't been already.
+
+    If there are no drives found in the game, then an empty list
+    is returned.
+    """
+    if self._drives is None:
+        self._drives = []
+        with Tx(self._db) as cursor:
+            cursor.execute('''
+                SELECT %s FROM drive WHERE gsis_id = %s
+                ORDER BY start_time ASC, drive_id ASC
+            ''' % (select_columns(Drive), '%s'), (self.gsis_id,))
+            for row in cursor.fetchall():
+                d = Drive.from_row(self._db, row)
+                d._game = self
+                self._drives.append(d)
+    return self._drives
+```
+
+We can narrow this code down to its relevant bits and provide a runnable 
+example:
+
+```python
+gsis_id = '2013090800'  # the NE @ BUF 2013 season opener
+drives = []
+with nfldb.Tx(db) as cursor:
+    cursor.execute('''
+        SELECT %s FROM drive WHERE gsis_id = %s
+        ORDER BY start_time ASC, drive_id ASC
+    ''' % (nfldb.select_columns(nfldb.Drive), '%s'), (gsis_id,))
+    for row in cursor.fetchall():
+        drives.append(nfldb.Drive.from_row(db, row))
+
+for drive in drives:
+    print drive
+```
+
+And the output is:
+
+```bash
+[andrew@Liger nflgame] time python2 scratch.py
+[Punt        ] NE  from OWN 14 to OPP 44 (lasted 02:55 - Q1 15:00 to Q1 12:05)
+[Fumble      ] BUF from OWN 10 to OWN 11 (lasted 00:32 - Q1 12:05 to Q1 11:33)
+[Touchdown   ] NE  from OPP 16 to OPP 9  (lasted 00:47 - Q1 11:33 to Q1 10:46)
+...
+```
+
+There are two important things to note in the above code. Firstly, we generate 
+the columns to select automatically by using the
+[select_columns](http://pdoc.burntsushi.net/nfldb#nfldb.select_columns)
+function. This ensures that all of the necessary information to construct a 
+`Drive` is included in each row. Secondly, we select drives in a particular by 
+searching for drives belonging to a particular `gsis_id`.
+
+Note that dropping down into SQL means that you need to deal with the 
+`psycopg2` module directly (which is a popular PostgreSQL driver for Python).
+You should therefore read about
+[basic module usage](http://initd.org/psycopg/docs/usage.html)
+with psycopg2 if you haven't used it before.
+
+A similar approach can be used with other types of data, like players, plays 
+and player statistics.
+
+
+### A case study: squeezing the juice with SQL
+
+So, I've told you that dropping down into SQL is sometimes necessary and I've 
+shown you how to do it. But *when* is it really necessary? The answer depends 
+on your constraints and how many computing resources you're willing to devote
+to nfldb. Whatever the case, I'll now show an example on how to improve the 
+performance of aggregate queries by writing them yourself.
 
 While you are probably very tired of the example showing the top quaterbacks 
 by passing yards, it is once again instructive. Once more, here's the code with 
@@ -457,4 +539,52 @@ WHERE game.season_type = 'Regular' AND game.season_year = 2012
 GROUP BY play_player.player_id
 ORDER BY passing_yds DESC LIMIT 5
 ```
+
+Holy crap! I bet you were not expecting that. It should perhaps be clear why 
+the query might be slow: it is aggregating columns for **every statistical 
+category** for each player statistic in the 2012 season. Why? This is the price 
+that we must pay for generality: the query interface doesn't know which 
+statistics you're going to inspect, so it must give you all of them.
+
+But we can do better by writing a much simpler SQL query and adapting it to 
+nfldb's types like we did in the last section:
+
+```python
+query = '''
+SELECT
+  play_player.player_id, SUM(play_player.passing_yds) AS passing_yds
+FROM play_player
+LEFT JOIN game ON play_player.gsis_id = game.gsis_id
+WHERE game.season_type = 'Regular' AND game.season_year = 2012
+GROUP BY play_player.player_id
+ORDER BY passing_yds DESC LIMIT 5
+'''
+players = []
+with nfldb.Tx(db) as cursor:
+    cursor.execute(query)
+    for row in cursor.fetchall():
+        pp = nfldb.PlayPlayer(db, None, None, None, row['player_id'],
+                              None, row)
+        players.append(pp)
+
+for pp in players:
+    print pp.player_id, pp.passing_yds
+```
+
+And this provides exactly the same output as above, except it runs in `0.2` 
+seconds on machine (versus `1.3` seconds when using the query interface). The 
+fact that we're only aggregating `passing_yds` saves a ton of time wasted on 
+aggregating a whole bunch of other categories that are never used.
+
+You can go even faster than this by restricting the rows to a particular player 
+when you're aggregating statistics for a pre-determined set of players. For 
+example, add the following to the `WHERE` clause of the SQL query in the 
+last code sample:
+
+```sql
+play_player.player_id IN ('00-0020531', '00-0026498', '00-0021678',
+                          '00-0019596', '00-0026143')
+```
+
+Then the run time drops down to about `0.133` seconds on my machine.
 
