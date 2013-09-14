@@ -2,6 +2,8 @@ The goal of this page is to provide a cookbook style list of examples. It is
 intended that examples illustrate more complex analysis of data than is covered 
 in the other tutorial articles.
 
+* [Filtering plays based on where they end](#filtering-plays-based-on-where-they-end)
+
 
 ### Filtering plays based on where they end
 
