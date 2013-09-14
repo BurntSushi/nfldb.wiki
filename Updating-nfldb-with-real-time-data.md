@@ -57,6 +57,24 @@ And enable it to automatically start on boot:
 systemctl enable nfldb
 ```
 
+Note that this needs `daemonize` to be installed on your machine.
+
+
+#### A poor man's daemon
+
+If adding a daemon using your init system just isn't working, then you can use 
+the `nohup` command for a makeshift daemon: (`nohup` prevents your program from 
+quitting after you close your terminal)
+
+```bash
+nohup nfldb-update --interval 30 > /path/to/nfldb-update.log 2>&1 &
+```
+
+This will run `nfldb-update` in the background and log its stdout and stderr
+to `/path/to/nfldb-update.log`.
+
+Alternatively, you can run `nfldb-update` in a GNU Screen session.
+
 
 ### The grimy details
 
