@@ -148,12 +148,12 @@ Type | Relationship | Attribute | Return type
 [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [plays](http://pdoc.burntsushi.net/nfldb#nfldb.Game.plays) | list of [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
 [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Game.play_players) | list of [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer)
 [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game) | has many | [players](http://pdoc.burntsushi.net/nfldb#nfldb.Game.players) | list of pairs (team_name, [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player))
-[Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive) | belongs to | [game](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.game) | a [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game)
+[Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive) | belongs to a | [game](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.game) | a [Game](http://pdoc.burntsushi.net/nfldb#nfldb.Game)
 [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive) | has many | [plays](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.plays) | list of [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
 [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive) | has many | [play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.play_players) | list of [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer)
-[Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play) | belongs to | [drive](http://pdoc.burntsushi.net/nfldb#nfldb.Play.drive) | a [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive)
+[Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play) | belongs to a | [drive](http://pdoc.burntsushi.net/nfldb#nfldb.Play.drive) | a [Drive](http://pdoc.burntsushi.net/nfldb#nfldb.Drive)
 [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play) | has many | [play_players](http://pdoc.burntsushi.net/nfldb#nfldb.Drive.play_players) | list of [PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer)
-[PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to | [play](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.play) | a [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
-[PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to | [player](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.player) | a [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player)
+[PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to a | [play](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.play) | a [Play](http://pdoc.burntsushi.net/nfldb#nfldb.Play)
+[PlayPlayer](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer) | belongs to a | [player](http://pdoc.burntsushi.net/nfldb#nfldb.PlayPlayer.player) | a [Player](http://pdoc.burntsushi.net/nfldb#nfldb.Player)
 
 
