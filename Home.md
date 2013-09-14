@@ -18,6 +18,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Sorting results](wiki/Sorting-results)
     * [Disjunctive criteria](wiki/Disjunctive-criteria)
     * [Aggregate searching](wiki/Aggregate-searching)
+    * [Exploring primary types: Player, Game, Drive, Play and PlayPlayer](wiki/Exploring-primary-types:-Player,-Game,-Drive,-Play-and-PlayPlayer)
     * [Exploring secondary types: FieldPosition, PossessionTime and Clock](wiki/Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock)
     * [More examples](wiki/More-examples)
 * Watching videos of plays
