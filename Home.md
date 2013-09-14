@@ -18,7 +18,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Sorting results](wiki/Sorting-results)
     * [Disjunctive criteria](wiki/Disjunctive-criteria)
     * [Aggregate searching](wiki/Aggregate-searching)
-    * [Exploring secondary types: FieldPosition, PossessionTime and Clock](wiki/Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock.md)
+    * [Exploring secondary types: FieldPosition, PossessionTime and Clock](wiki/Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock)
     * [More examples](wiki/More-examples)
 * Watching videos of plays
     * [Downloading footage](wiki/Downloading-footage)
