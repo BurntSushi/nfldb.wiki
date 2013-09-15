@@ -22,7 +22,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Breaking the shackles of the query interface with nfldb's types](wiki/Breaking-the-shackles-of-the-query-interface-with-nfldb's-types)
     * [More examples](wiki/More-examples)
 * **Watching videos of plays**
-    * [Downloading footage](wiki/Downloading-footage)
+    * [Getting started with nflvid](wiki/Getting-started-with-nflvid)
     * [Watching plays with nflvid](wiki/Watching-plays-with-nflvid)
 * **Reference**
     * [Statistical categories](wiki/Statistical-categories)
