@@ -136,7 +136,7 @@ which takes a database from `nfldb.connect()`, a list of `nfldb.Play` objects
 and a directory containing sliced play video. If successful, it will execute a 
 command that opens vlc with a playlist and all the requisite meta data.
 
-I now leave you with one final example:
+Here is one more example of one of my favorite plays:
 
 ```python
 import nfldb
@@ -149,5 +149,53 @@ q.game(season_year=2011, season_type='Regular')
 q.player(full_name='Wes Welker').play(receiving_yds__ge=90, receiving_tds=1)
 
 nflvid.vlc.watch(db, q.as_plays(), '/m/nfl/coach/pbp')
+```
+
+
+### Searching on the command line
+
+nflvid comes with a special program that makes watching play video from the 
+command line simple. The name of the command is `nflvid-watch`. Before 
+continuing, you should run `nflvid-watch --help` and glance over the different 
+options available.
+
+Of particular note is the `NFLVID_FOOTAGE_PLAY_DIR` environment variable. When 
+set, you won't need to tell `nflvid-watch` the play footage directory on every 
+invocation.
+
+The basic idea is to provide a thin interface to nfldb's query interface. For 
+example, you can restrict plays to games in the 2012 regular season with: (I've 
+included a limit just in case you try to run the command.)
+
+```bash
+nflvid-watch --game 'season_year=2012' --game 'season_type="Regular"' --limit 10
+```
+
+You can use shorter flag names if that's your thing:
+
+```bash
+nflvid-watch -g 'season_year=2012' -g 'season_type="Regular"' -l 10
+```
+
+Each of the criteria we specify should be inside single quotes and **should be 
+valid Python code**. The string you provide is passed directly to Python's 
+`eval` function.
+
+We can specify additional search criteria by subsequent uses of the `--game` or 
+`-g` flag, which is similar to using the
+[Query.game](http://pdoc.burntsushi.net/nfldb#nfldb.Query.game)
+method to specify search criteria for games. We can do something similar for 
+drives, plays and players. Moreover, we can make `Clock`, `PossessionTime` or 
+`FieldPosition` values with the `Clock`, `Field` or `PTime` functions.
+
+Finally, there are some shortcuts available to us for common constraints. The 
+`-y` or `--year` flag is the same as using `-g 'season_year={YEAR}'`. Similarly 
+for `-t` for `season_type` and `-w` for `week`.
+
+Here's another example: watching all pass completions by Tom Brady in the last 
+2 minutes of the 4th quarter in the 2012 regular season:
+
+```bash
+nflvid-watch -y 2012 -p 'time__ge=Clock("Q4", "2:00")' -p 'time__le=Clock("Q4", "0:00")' -p 'passing_cmp=1' -r 'full_name="Tom Brady"'
 ```
 
