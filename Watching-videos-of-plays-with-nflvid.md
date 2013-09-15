@@ -105,7 +105,7 @@ except remove all occurrences of `--broadcast` and change your paths from
 `/home/you/nfl/broadcast/...` to `/home/you/nfl/coach/...`. (Note that you can 
 choose any path you like, but it's good to adhere to a sensible convention.)
 
-If you run into problems, please thoroughly read through
+If you run into problems, please thoroughly read
 [nflvid's README](https://github.com/BurntSushi/nflvid/blob/master/README.md)
 to make sure you haven't missed anything. Then either join us on IRC/FreeNode 
 at `#nflgame` or
