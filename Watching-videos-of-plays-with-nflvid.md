@@ -59,6 +59,9 @@ need `rtmpdump` **with KSV's patch**. Otherwise, coach footage might download
 successfully but you will be unable to play it. (If someone more knowledgeable 
 than me on video playback would like to add something about why this is, that 
 would be great.)
+[I maintain a fork of rtmpdump with KSV's patch](https://github.com/BurntSushi/rtmpdump-ksv)
+that I try to keep up to date with upstream changes from
+`git://git.ffmpeg.org/rtmpdump`.
 
 Since `rtmpdump` can be tricky to get working, we can verify that nflvid is 
 installed by downloading the first 30 seconds of some broadcast footage:
