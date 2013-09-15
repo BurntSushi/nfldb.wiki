@@ -157,7 +157,7 @@ And the output is:
 [Field Goal  ] TEN from OWN 20 to OPP 7  (lasted 10:08 - Q3 05:36 to Q4 10:28)
 ```
 
-As with the `Clock` type, `PossesstionTime` objects can be compared:
+As with the `Clock` type, `PossessionTime` objects can be compared:
 
 ```python
 print nfldb.PossessionTime.from_str('04:35') < nfldb.PossessionTime.from_str('05:12')
