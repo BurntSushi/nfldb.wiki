@@ -63,6 +63,7 @@ to
 [installing the nfldb Python module](Installation#installing-the-nfldb-python-module)
 and use the following information to connect to the database:
 
+--- | ---
 database | nfldb_public
 username | nfldb_public
 password | nfldb_public
