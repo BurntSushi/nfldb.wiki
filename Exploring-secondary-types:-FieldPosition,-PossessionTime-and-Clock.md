@@ -1,7 +1,7 @@
 In addition to the central types like `Game` and `Player` provided by nfldb, 
 there are also several secondary types that describe common data in the 
-database. Below a list with a brief description of each and a link to its API 
-documentation:
+database. Below is a list with a brief description of each and a link to its 
+API documentation:
 
 * [FieldPosition](http://pdoc.burntsushi.net/nfldb#nfldb.FieldPosition) - This 
   type is used to describe field position values in the `drive` and `play` 
