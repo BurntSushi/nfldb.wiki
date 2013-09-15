@@ -179,7 +179,7 @@ correspond to your own territory, positive values correspond to your
 opponent's territory and `0` corresponds to midfield. As `50 - |fp|` gets
 smaller (where `|fp|` is its absolute value), you get closer to an endzone.
 So `-45` corresponds to your own `5` yard line while `45` corresponds to your 
-opponents `5` yard line.
+opponent's `5` yard line.
 
 New instances of `FieldPosition` can be created with its
 [constructor method](http://pdoc.burntsushi.net/nfldb#nfldb.FieldPosition):
