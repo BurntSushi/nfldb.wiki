@@ -79,8 +79,8 @@ have to take it down.
 
 ### Creating a database
 
-Once it's installed, you will need to add a new database that you can import
-nfldb into. On Archlinux with systemd, these are the rough steps that I
+Once PostgreSQL is installed, you will need to add a new database that you can 
+import nfldb into. On Archlinux with systemd, these are the rough steps that I
 tend to follow:
 
 As `root`:
