@@ -71,6 +71,10 @@ password | nfldb_public
 host | burntsushi.net
 port | 6432
 
+I beg you not to abuse the database (like, by running your own web site with 
+it). If it starts to affect the performance of my web server too much, I'll 
+have to take it down.
+
 
 ### Creating a database
 
