@@ -61,7 +61,8 @@ my web server. The server is not especially powerful, so expect it to be slow.
 But if you'd like to try nfldb without setting up PostgreSQL, then you can skip 
 to
 [installing the nfldb Python module](Installation#installing-the-nfldb-python-module)
-and use the following information to connect to the database:
+and use the following information to connect to the database: (note that the 
+port number is different from the default!)
 
 Config | Value
 --- | ---
