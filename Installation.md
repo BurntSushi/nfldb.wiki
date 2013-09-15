@@ -54,6 +54,22 @@ PostgreSQL on a
 Mac](http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x).
 
 
+### An escape hatch
+
+I'm currently experimenting with providing a public read-only nfldb database on 
+my web server. The server is not especially powerful, so expect it to be slow. 
+But if you'd like to try nfldb without setting up PostgreSQL, then you can skip 
+to
+[installing the nfldb Python module](Installation#installing-the-nfldb-python-module)
+and use the following information to connect to the database:
+
+database | nfldb_public
+username | nfldb_public
+password | nfldb_public
+host | burntsushi.net
+port | 6432
+
+
 ### Creating a database
 
 Once it's installed, you will need to add a new database that you can import
