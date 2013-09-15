@@ -32,7 +32,7 @@ is accessible to the public on NFL's content delivery network powered by
 Neulion. Note that nflvid **does not come with any footage** as I will not 
 redistribute any video copyrighted by the NFL.
 
-This means that nflvid's future is uncertained, since the public accessibility 
+This means that nflvid's future is uncertain, since the public accessibility 
 of the video could go away. When that happens, and if there are no other public 
 sources, nflvid will be considered a dead project.
 
