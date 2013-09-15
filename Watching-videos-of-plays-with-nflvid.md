@@ -199,3 +199,11 @@ Here's another example: watching all pass completions by Tom Brady in the last
 nflvid-watch -y 2012 -p 'time__ge=Clock("Q4", "2:00")' -p 'time__le=Clock("Q4", "0:00")' -p 'passing_cmp=1' -r 'full_name="Tom Brady"'
 ```
 
+The `-c` or `--current` flag can also be useful. For example, on the Saturday 
+after the abysmal 2013 week 2 game between the Jets and the Patriots, I can run 
+the following command to watch the only two touchdowns in the game:
+
+```bash
+nflvid-watch -c -p 'offense_tds=1'
+```
+
