@@ -21,8 +21,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [Aggregate searching](wiki/Aggregate-searching)
     * [Breaking the shackles of the query interface with nfldb's types](wiki/Breaking-the-shackles-of-the-query-interface-with-nfldb's-types)
     * [More examples](wiki/More-examples)
-* **Watching videos of plays**
-    * [Getting started with nflvid](wiki/Getting-started-with-nflvid)
-    * [Watching plays with nflvid](wiki/Watching-plays-with-nflvid)
+* **Watching video**
+    * [Watching videos of plays with nflvid](wiki/Watching-videos-of-plays-with-nflvid)
 * **Reference**
     * [Statistical categories](wiki/Statistical-categories)
