@@ -17,6 +17,7 @@ our IRC channel `#nflgame` on FreeNode.
     * [An introduction to the query interface](wiki/An-introduction-to-the-query-interface)
     * [Sorting results](wiki/Sorting-results)
     * [Disjunctive criteria](wiki/Disjunctive-criteria)
+    * [Fuzzy player name matching](wiki/Fuzzy-player-name-matching)
     * [Exploring secondary types: FieldPosition, PossessionTime and Clock](wiki/Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock)
     * [Aggregate searching](wiki/Aggregate-searching)
     * [Breaking the shackles of the query interface with nfldb's types](wiki/Breaking-the-shackles-of-the-query-interface-with-nfldb's-types)
