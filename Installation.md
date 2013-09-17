@@ -209,7 +209,7 @@ If so, you should copy it to your default configuration directory and name it
     cp /etc/xdg/nfldb/config.ini.sample $HOME/.config/nfldb/config.ini
 
 If you're on Windows, try to find where Python is installed in your machine 
-(probably `C:\Python27\Lib\site-packages\nfldb`) and look in there for a directory path similar to the
+(probably `C:\Python27\share\nfldb`) and look in there for a directory path similar to the
 one above. You should then copy `config.ini.sample` to `config.ini` in the
 same directory and ignore the stuff above about your "default configuration
 directory".
