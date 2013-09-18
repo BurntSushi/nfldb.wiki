@@ -7,7 +7,7 @@ In an ideal world, this would be as simple as testing string equality on a
 player's full name. While this might work for the majority of cases, it can 
 frustratingly fail on a small number of cases. For example, I recall a 
 particularly nasty name matching bug where one source used `Stevie Johnson` 
-while another used `Steve Johnson` to refer to the same wide receiving on the 
+while another used `Steve Johnson` to refer to the same wide receiver on the 
 Buffalo Bills.
 
 Even worse, different players can have precisely the same name. So there must 
