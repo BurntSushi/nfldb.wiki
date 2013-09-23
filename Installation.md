@@ -29,7 +29,7 @@ One last note before we begin: I am not a Windows user and have therefore not
 devoted any significant resources to making this guide friendly for Windows 
 users. I wholeheartedly welcome contributions to make this guide more Windows 
 (or Mac) friendly. [ochawkeye](https://github.com/ochawkeye) has written a
-[Windows installation](wiki/Windows-Install)
+[Windows installation](Windows-Install)
 guide that should be useful to read concurrently with this guide.
 
 
