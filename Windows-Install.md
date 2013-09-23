@@ -1,4 +1,4 @@
-In general, the steps for installing `nfldb` in Windows are the same as instructions detailed [here](wiki/Installation) with a few exceptions.
+In general, the steps for installing `nfldb` in Windows are the same as instructions detailed [here](Installation) with a few exceptions.
 
 1. Trying to `pip install nfldb` will fail because installing dependency `psycopg2` fails
 2. Manually install `pyscopg` from http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
