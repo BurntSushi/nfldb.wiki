@@ -28,7 +28,9 @@ work, it will take considerably longer than importing a ready-made database.
 One last note before we begin: I am not a Windows user and have therefore not 
 devoted any significant resources to making this guide friendly for Windows 
 users. I wholeheartedly welcome contributions to make this guide more Windows 
-(or Mac) friendly.
+(or Mac) friendly. @ochawkeye has written a
+[Windows installation](wiki/Windows-Install)
+guide that should be useful to read concurrently with this guide.
 
 
 ## Getting help
