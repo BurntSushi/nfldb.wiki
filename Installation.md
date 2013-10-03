@@ -203,7 +203,7 @@ automatically install dependencies for you. Your best bet, I think, is to get
 
 Once the nfldb Python module is installed, only one step remains: we need to 
 tell nfldb how to connect to the database you created earlier. You'll need
-to find the default configuration file that was installed with nfldb. On Unix
+to find the default configuration file that was installed with nfldb, or use the sample in the [repository](https://github.com/BurntSushi/nfldb/blob/master/config.ini.sample). On Unix
 based systems, it will probably be in one of these locations:
 
     /etc/xdg/nfldb/config.ini.sample
