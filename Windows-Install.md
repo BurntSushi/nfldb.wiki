@@ -20,7 +20,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
     ```
 7. Enable `fuzzystrmatch`
     ```
-    C:\Program Files (x86)\PostgreSQL\9.3\bin>psql.exe -U postgres -c "CREATE EXTENSION fuzzystrmatch;"
+    C:\Program Files (x86)\PostgreSQL\9.3\bin>psql.exe -U postgres -c "CREATE EXTENSION fuzzystrmatch;" nfldb
     Password for user postgres:
     CREATE EXTENSION
     ```
