@@ -1,5 +1,5 @@
-Installing nfldb is a two step process. The first step is to install PostgreSQL 
-on your system and import a nfldb database. The second step is to install
+Installing nfldb is a two step process. The first step is to install a PostgreSQL 
+server on your system and import a nfldb database. The second step is to install
 the nfldb Python module so that you can interface conveniently with the 
 database installed in step one.
 
