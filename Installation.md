@@ -125,7 +125,10 @@ And enable the `fuzzystrmatch` extension so that you can do fuzzy player
 searching with 
 [player_search](http://pdoc.burntsushi.net/nfldb#nfldb.player_search):
 
-    psql -U postgres -c 'CREATE EXTENSION fuzzystrmatch;'
+    psql -U postgres -c 'CREATE EXTENSION fuzzystrmatch;' nfldb
+
+Note that the above command requires superuser access, which is what the
+`-U postgres` is for (it logs in as the `postgres` user).
 
 You should now be able to login as that user and connect to `nfldb`:
 
