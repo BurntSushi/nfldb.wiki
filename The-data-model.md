@@ -182,9 +182,6 @@ The second is a full ER diagram, with all of the statistical categories:
 [![Full ER diagram for nfldb](http://burntsushi.net/stuff/nfldb/nfldb.png)](http://burntsushi.net/stuff/nfldb/nfldb.pdf)
 
 If you're curious, the above ER diagrams are automatically generated with the
-[nfldb-write-erwiz](../blob/master/scripts/nfldb-write-erwiz)
-script using [erwiz](http://erwiz.de). If you'd like to use erwiz for your 
-own projects, I [host its documentation with 
-examples](http://burntsushi.net/stuff/erwiz) since I was unable to find it 
-elsewhere.
+[nfldb-write-erd](../blob/master/scripts/nfldb-write-erd)
+script using a utility I wrote called [erd](https://github.com/BurntSushi/erd).
 
