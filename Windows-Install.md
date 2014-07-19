@@ -39,7 +39,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
 9. Download and unzip zip file of the SQL to create the database from http://burntsushi.net/stuff/nfldb/nfldb.sql.zip
 10. Import the database (on old Q9300 @ 2.5GHz, 4GB this took just under 6 minutes)
     ```
-    C:\Program Files (x86)\PostgreSQL\9.3\bin>psql.exe -U nfldb nfldb < c:\Users\Ben\Downloads\nfldb.sql\nfldb.sql
+    C:\Program Files (x86)\PostgreSQL\9.3\bin>psql.exe -U nfldb nfldb < c:\Users\Ben\Downloads\nfldb.sql\nfldb.sql. 
     Password for user nfldb: xxxxxx
     ```
 11. Create a copy of `c:\Python27\share\nfldb\config.ini.sample`. Name this copy `config.ini`.
