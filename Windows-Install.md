@@ -7,6 +7,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
     * Will be prompted to create a password for user postgres as part of install process
     * Once complete, navigate to "C:\Program Files (x86)\PostgreSQL\9.3\bin" which will be our working directory for next few steps
 5. Create a new user
+
       ```
       C:\Program Files (x86)\PostgreSQL\9.3\bin>createuser.exe -U postgres -E -P nfldb
       Enter password for new role:
@@ -14,6 +15,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
       Password:
       ```
 6. Create a new db
+
     ```
     C:\Program Files (x86)\PostgreSQL\9.3\bin>createdb.exe -U postgres -O nfldb nfldb
     Password:
