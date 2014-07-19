@@ -49,6 +49,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
 11. Create a copy of `c:\Python27\share\nfldb\config.ini.sample`. Name this copy `config.ini`.
 12. Update `nfldb` config file with your nfldb password and timezone
 13. Create and save a file called `top-ten-qbs.py`
+
     ```python
     import nfldb
 
@@ -60,6 +61,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
         print pp.player, pp.passing_yds
     ```
 14. run `python top-ten-qbs.py`
+
     ```
     C:\Python27\Scripts>python "P:\Projects\Home Computer\Fantasy Football\nfldb\top-ten-qbs.py"
     Drew Brees (NO, QB) 5177
@@ -74,6 +76,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
     Carson Palmer (ARI, QB) 4018
     ```
 15. Finally, try running the `nfldb-update` script
+
     ```
     C:\Python27\Scripts>python nfldb-update
     -------------------------------------------------------------------------------
