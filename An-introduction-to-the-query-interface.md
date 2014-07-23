@@ -176,7 +176,7 @@ touchdown in the 2012 regular season:
 ```python
 q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
-q.player(full_name='Julian Edelman').play(offense_tds=1)
+q.player(full_name='Julian Edelman').play_player(offense_tds=1)
 for g in q.as_games():
     print g
 ```
@@ -200,7 +200,7 @@ Of course, we can also fetch the results as plays too:
 ```python
 q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
-q.player(full_name='Julian Edelman').play(offense_tds=1)
+q.player(full_name='Julian Edelman').play_player(offense_tds=1)
 for p in q.as_plays():
     print p
 ```
@@ -235,7 +235,7 @@ least 60 yards in the 2012 regular season:
 ```python
 q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
-q.player(full_name='Tom Brady').play(passing_yds__ge=60)
+q.player(full_name='Tom Brady').play_player(passing_yds__ge=60)
 for p in q.as_plays():
     print p
 ```
@@ -254,7 +254,7 @@ Or we could even look for all passes between 40 and 50 yards:
 q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
 q.player(full_name='Tom Brady')
-q.play(passing_yds__ge=40, passing_yds__le=50)
+q.play_player(passing_yds__ge=40, passing_yds__le=50)
 for p in q.as_plays():
     print p
 ```
