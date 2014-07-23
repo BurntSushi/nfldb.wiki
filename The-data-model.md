@@ -17,6 +17,8 @@ There are only 7 tables in the database. Here is a brief description of each:
   future but have not been played.
 * **drive** stores a row for each drive in a single game.
 * **play** stores a row for each play in a single drive.
+* **agg_play** stores a row for each play aggregating statistics from the
+  corresponding rows in the `play_player` table.
 * **play_player** stores a row for each player statistic in a single play.
 
 You can get an overview of the entire database and the relationships between 
@@ -72,9 +74,11 @@ pages.) In my experience, the data is usually very complete for active players.
 ### What is the `play_player` table?
 
 The `play_player` table is arguably the most important table in the entire 
-database. Namely, it is **the only table which stores player statistics**. Each 
+database. Namely, it is **a single point of truth for player statistics**. Each 
 row in this table corresponds to statistics recorded by **a single player in a 
-single play**.
+single play**. (Aggregated player statistics for each play are stored in the
+`agg_play` table. `agg_play` is a
+[materialized view](http://en.wikipedia.org/wiki/Materialized_view).)
 
 Let's look at a fairly complex play that occurred in the Eagles/Redskins game 
 during the first week of the 2013 regular season in the 4th quarter with 13:55
@@ -118,10 +122,10 @@ Wilson, which was recovered by Perry Riley and returned for 6 yards.
 ### Aggregate statistics
 
 To keep things simple and to avoid duplication of data, nfldb does not store 
-any aggregate statistics. Instead, they must be computed on the fly. 
-Thankfully, there is a fast way to do it with PostgreSQL's aggregate functions.
-For example, we could find the top quarterbacks in the 2012 regular season with 
-more than 4500 passing yards:
+aggregate statistics beyond the `play` level. Instead, they must be computed on 
+the fly.  Thankfully, there is a fast way to do it with PostgreSQL's aggregate 
+functions. For example, we could find the top quarterbacks in the 2012 regular 
+season with more than 4500 passing yards:
 
 ```sql
 SELECT player.full_name, SUM(play_player.passing_yds) AS passing_yds
@@ -153,12 +157,40 @@ return*. Namely, `WHERE` is used before aggregation while `HAVING` is used
 after aggregation.
 
 
+### The `agg_play` table
+
+It is a [materialized view](http://en.wikipedia.org/wiki/Materialized_view). A 
+materialized view is like a normal view (which is just a saved `SELECT` query), 
+except it actually stores the data.
+
+Why does `nfldb` aggregate player statistics for each play? For the most part, 
+it is a decision guided by the performance of searching statistics. If we 
+didn't aggregate any data, then filtering plays based on statistics---like 
+passing yards---requires joining with the `play_player` table and summing all 
+the joining rows with `SUM`. On large data sets, this is a very expensive 
+operation. If we aggregate statistics, no joining or summing is necessary when 
+filtering. The costs are pretty meager by comparison: the database is a little 
+bigger and it takes a little longer to insert data.
+
+Since `agg_play` is a materialized view, it requires no maintenance. It is 
+automatically updated whenver new data is added, modified or deleted. *It just 
+works*.
+
+Will other materialized views with aggregated data be added? I'm not sure. The 
+`play` table really benefits because filtering statistics by plays is so 
+common.
+
+Finally, the `agg_play` table is completely hidden from the public interface. 
+Even though `play` data is actually stored across two tables, users of `nfldb` 
+never need to know this.
+
+
 ## ER diagrams
 
-Entity-Relationship (ER) diagrams are used to graphically represent the schema of a 
-database. They show each entity, its attributes and the relationships between 
-each entity. In the ER diagrams for nfldb, entities correspond to tables and 
-attributes correspond to columns in a table.
+Entity-Relationship (ER) diagrams are used to graphically represent the schema 
+of a database. They show each entity, its attributes and the relationships 
+between each entity. In the ER diagrams for nfldb, entities correspond to 
+tables and attributes correspond to columns in a table.
 
 An example of a relationship would be one-to-many between games and drives. 
 Namely, for each game, there can be *zero or more* drives associated with that 
