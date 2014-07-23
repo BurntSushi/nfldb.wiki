@@ -1,7 +1,7 @@
 One of the goals of nfldb is for it to be simple to use. And for it to be 
 simple to use, the data model should also be simple.
 
-There are only 7 tables in the database. Here is a brief description of each:
+There are only 8 tables in the database. Here is a brief description of each:
 
 * **meta** stores information about the database or about the state of the 
   world. For example, it keeps track of the version of the database and the
