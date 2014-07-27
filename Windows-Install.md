@@ -2,6 +2,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
 
 1. Trying to `pip install nfldb` will fail because installing dependency `psycopg2` fails
 2. Manually install `pyscopg` from http://www.lfd.uci.edu/~gohlke/pythonlibs/#psycopg
+ (In Windows 8, it may be necessary to click "More Info" and "Run Anyways" options)
 3. Now we can `pip install nfldb` (or `pip install --upgrade nfldb`)
 4. Download and install PostgreSQL from http://www.enterprisedb.com/postgresql-930-installers-win32?ls=Crossover&type=Crossover
     * Will be prompted to create a password for user postgres as part of install process
