@@ -32,6 +32,8 @@ throws for the most yards on third down. We can use what we learned in the
 article to limit the number of results:
 
 ```python
+import nfldb
+db = nfldb.connect()
 q = nfldb.Query(db)
 q.game(season_year=2012, season_type='Regular')
 q.play(third_down_att=1)
