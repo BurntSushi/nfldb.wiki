@@ -6,7 +6,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
 3. Now we can `pip install nfldb` (or `pip install --upgrade nfldb`)
 4. Download and install PostgreSQL from http://www.enterprisedb.com/postgresql-930-installers-win32?ls=Crossover&type=Crossover
     * Will be prompted to create a password for user postgres as part of install process
-    * This installation will offer you a wizard for configuration your database; we're going to ignore that and instead open a command prompt to configure manually.
+    * This installation will offer you a wizard for configuring your database; we're going to ignore that and instead open a command prompt to configure manually.
     * Once complete, navigate to "C:\Program Files (x86)\PostgreSQL\9.3\bin" which will be our working directory for next few steps
 5. Create a new user
 
