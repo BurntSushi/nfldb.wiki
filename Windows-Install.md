@@ -49,7 +49,7 @@ In general, the steps for installing `nfldb` in Windows are the same as instruct
     Password for user nfldb: xxxxxx
     ```
 11. Create a copy of `c:\Python27\share\nfldb\config.ini.sample`. Name this copy `config.ini`.
-12. Update `nfldb` config file with your nfldb password and timezone
+12. Modify this new `config.ini` `nfldb` config file with your nfldb password and timezone
 13. Create and save a file called `top-ten-qbs.py`
 
     ```python
