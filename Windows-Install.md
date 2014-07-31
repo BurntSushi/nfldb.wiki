@@ -1,3 +1,5 @@
+Getting your Python environment successfully configured is an important first step; if you are new to Python, then [Python & Pip installation steps](https://github.com/BurntSushi/nfldb/wiki/Python-&-pip-Windows-installation) may be helpful to you before continuing with these instructions.
+
 In general, the steps for installing `nfldb` in Windows are the same as instructions detailed [here](Installation) with a few exceptions.
 
 1. Trying to `pip install nfldb` will fail because installing dependency `psycopg2` fails
