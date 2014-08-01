@@ -48,7 +48,9 @@ Using user `nfldb`, log into database `nfldb`
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774550/fbbc7da2-192d-11e4-9df4-dbd0e4e199ee.png" width="400px"/>
 21. `psql.exe -U nfldb nfldb < x:\path\to\extracted\nfldb.sql\nfldb.sql`  
 Using user `nfldb`, import the downloaded sql database into database `nfldb`  
-<img src="https://cloud.githubusercontent.com/assets/2996205/3774586/b5d0e534-192e-11e4-9acd-66c68d5d87ca.png" width="400px"/>
+<img src="https://cloud.githubusercontent.com/assets/2996205/3774586/b5d0e534-192e-11e4-9acd-66c68d5d87ca.png" width="400px"/>  
+_Please note that you are importing the `nfldb.sql` *file* that you unzipped and not the `nfldb.sql` *folder* that the file resides in.  
+If you are seeing `Access is denied.` it is likely that you are trying to incorrectly import the folder_
 22.  Wait for database to import - took me about 6 minutes on older PC  
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774631/d29c790c-192f-11e4-8725-a18d6ef6d1e1.png" width="400px"/>
 23. Create a copy of the sample config file found in `x:\Python27\share\nfldb`  
