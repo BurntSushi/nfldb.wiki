@@ -12,7 +12,8 @@ our IRC channel `#nflgame` on FreeNode.
 * **Installation and maintenance**
     * [Installation](wiki/Installation)
         * [Windows installation](wiki/Windows-Install)
-            * [pre-installation help](wiki/Python-&-pip-Windows-installation) 
+            * [Python environment (pre-nfldb installation) help](wiki/Python-&-pip-Windows-installation) 
+            * [Detailed PostgreSQL installation](wiki/Detailed-Windows-PostgreSQL-installation)
     * [Updating nfldb with real time data](wiki/Updating-nfldb-with-real-time-data)
 * **Searching the database**
     * [The data model](wiki/The-data-model)
