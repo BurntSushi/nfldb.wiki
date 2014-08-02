@@ -81,6 +81,11 @@ have to take it down.
 
 ### Creating a database
 
+If you're using Ubuntu, you may find the [Ubuntu 
+Installation](Installation-on-Ubuntu) page useful for instructions on 
+installing PostgreSQL. Once you're done on that page, you should come back here
+for importing the database (skipping this section).
+
 Once PostgreSQL is installed, you will need to add a new database that you can 
 import nfldb into. On Archlinux with systemd, these are the rough steps that I
 tend to follow:
@@ -206,24 +211,34 @@ automatically install dependencies for you. Your best bet, I think, is to get
 
 Once the nfldb Python module is installed, only one step remains: we need to 
 tell nfldb how to connect to the database you created earlier. You'll need
-to find the default configuration file that was installed with nfldb, or use the sample in the [repository](https://github.com/BurntSushi/nfldb/blob/master/config.ini.sample). On Unix
-based systems, it will probably be in one of these locations:
+to find the default configuration file that was installed with nfldb, or use 
+the sample in the 
+[repository](https://github.com/BurntSushi/nfldb/blob/master/config.ini.sample). 
+On Unix based systems, it will probably be in one of these locations:
 
     /etc/xdg/nfldb/config.ini.sample
     /usr/share/nfldb/config.ini.sample
     /usr/local/share/nfldb/config.ini.sample
 
-If so, you should copy it to your default configuration directory and name it 
-`config.ini`:
+If you used the `--user` flag with your `pip install`, it should be here:
+
+    ~/.local/share/nfldb/config.ini.sample
+
+If you can't find it, try running `locate config.ini.sample`. If that still
+doesn't work, run `sudo updatedb` and try `locate config.ini.sample` again.
+
+When you find it, you should copy it to your default configuration directory 
+and name it `config.ini`:
 
     mkdir -p $HOME/.config/nfldb
     cp /etc/xdg/nfldb/config.ini.sample $HOME/.config/nfldb/config.ini
+    # Change /etc/xdg/nfldb/config.ini.sample to wherever it is on your machine.
 
 If you're on Windows, try to find where Python is installed in your machine 
-(probably `C:\Python27\share\nfldb`) and look in there for a directory path similar to the
-one above. You should then copy `config.ini.sample` to `config.ini` in the
-same directory and ignore the stuff above about your "default configuration
-directory".
+(probably `C:\Python27\share\nfldb`) and look in there for a directory path 
+similar to the one above. You should then copy `config.ini.sample` to 
+`config.ini` in the same directory and ignore the stuff above about your 
+"default configuration directory".
 
 Once you have a `config.ini` file (and ***not*** a `config.ini.sample` file),
 open it with your favorite text editor and fill in the information. If you've
@@ -290,3 +305,4 @@ since the SQL database you downloaded was last updated. In order to keep your
 database up to date with current statistics, please see
 [updating nfldb with real time 
 data](Updating-nfldb-with-real-time-data).
+
