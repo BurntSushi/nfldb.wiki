@@ -22,7 +22,7 @@ To run a single command as `postgres`, precede it with `sudo -u postgres`.
 
 For convenience, you can also run all commands as `postgres` by typing:
 
-    sudo su postgres
+    sudo su - postgres
 
 You should note the bash prompt change as a result.
 
