@@ -48,8 +48,7 @@ _While either 32-bit (x86) or 64-bit (x86-64) versions should work just fine, I 
 The easiest way to install the `nfl*` python modules and keep them up-to-date is with a Python-based package manager called [Pip](http://en.wikipedia.org/wiki/Pip_(package_manager))
 
 There are many methods for getting Pip installed, but my preferred method is the following:
-* Download and execute the latest Pip installation package from [here](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pip).  
-_Multiple binary versions are hosted there; make sure to choose the version that matches both your Python version (ie. 2.7) and architecture (ie. 32-bit).  At the time of this writing, the version that matches both of those criteria is pip‑1.5.6.win32‑py2.7.exe_  
+* Download [get-pip.py](https://bootstrap.pypa.io/get-pip.py) to a folder on your computer. Open a command prompt window and navigate to the folder containing `get-pip.py`. Then run `python get-pip.py`. This will install `pip`.
 * Verify a successful installation by opening a command prompt window and navigating to your Python installation's script directory (default is `C:\Python27\Scripts`).  Type `pip freeze` from this location to launch the Python interpreter.  
 _`pip freeze` displays the version number of all modules installed in your Python non-standard library;  On a fresh install, `pip freeze` probably won't have much info to show but we're more interested in any errors that might pop up here than the actual content_
     ```
