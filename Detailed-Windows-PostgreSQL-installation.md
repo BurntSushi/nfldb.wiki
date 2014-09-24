@@ -76,6 +76,6 @@ for pp in q.sort('passing_yds').limit(10).as_aggregate():
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774699/6cdd4ebe-1931-11e4-8c16-4472589f55bf.png" width="400px"/>  
 26.  Finally, run the `nfldb-update` script found in the `Python\Scripts` folder  
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774710/e0f2a312-1931-11e4-96b9-ca531a999cbb.png" width="400px"/>  
-27.  Congratulations - no one in the world has a more up-to-date `nfldb` database than you.  Time to celebrate with a beer.
+27.  Congratulations - no one in the world has a more up-to-date `nfldb` database than you.
 
 
