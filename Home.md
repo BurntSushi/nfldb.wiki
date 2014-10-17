@@ -29,3 +29,4 @@ our IRC channel `#nflgame` on FreeNode.
     * [Watching videos of plays with nflvid](wiki/Watching-videos-of-plays-with-nflvid)
 * **Reference**
     * [Statistical categories](wiki/Statistical-categories)
+* **How do people use nfldb**
