@@ -29,3 +29,5 @@ our IRC channel `#nflgame` on FreeNode.
     * [Watching videos of plays with nflvid](wiki/Watching-videos-of-plays-with-nflvid)
 * **Reference**
     * [Statistical categories](wiki/Statistical-categories)
+* **How people use nfldb**
+    * Data Visualization: Touches per game, by player, by team (DataViz to show how teams are using their offensive skill players week over week [Tableau Public page](https://public.tableausoftware.com/profile/erbieber7480#!/vizhome/NFL_Viz_0/TargetDataByWeek)
