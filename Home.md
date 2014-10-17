@@ -30,4 +30,4 @@ our IRC channel `#nflgame` on FreeNode.
 * **Reference**
     * [Statistical categories](wiki/Statistical-categories)
 * **How people use nfldb**
-    * [Tableau Data Visualization](https://public.tableausoftware.com/profile/erbieber7480#!/vizhome/NFL_Viz_0/TargetDataByWeek): Touches per game, by player, by team for 2014. Updated daily - iliketowel
+    * [Tableau Data Visualization](https://public.tableausoftware.com/profile/erbieber7480#!/vizhome/NFL_Viz_0/TargetDataByWeek): Touches per game, by player, by team for 2014. Updated daily - iliketowel. Please respond with any feedback on this [reddit page](http://www.reddit.com/r/fantasyfootball/comments/2jijnd/tableau_data_visualization_broken_down_team/)
