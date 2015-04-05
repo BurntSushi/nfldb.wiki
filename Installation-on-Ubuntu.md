@@ -64,6 +64,7 @@ but my friend did), you might need to run this command as `root`:
 Now edit `/etc/postgresql/9.1/main/pg_hba.conf` (as `root` or as `postgres`) 
 replacing `9.1` with whatever you postgres version is and find the lines that 
 read:
+
     local    all    postgres    peer
     local    all    all    peer
 
