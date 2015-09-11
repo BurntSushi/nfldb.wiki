@@ -281,7 +281,7 @@ that go more in depth with some features:
 * [Sorting results](Sorting-results)
 * [Disjunctive criteria](Disjunctive-criteria)
 * [Fuzzy player name matching](Fuzzy-player-name-matching)
-* [Exploring secondary types: FieldPosition, PossessionTime and Clock](Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock)
+* [Exploring secondary types: FieldPosition, PossessionTime and Clock](wiki/Exploring-secondary-types:-FieldPosition,-PossessionTime-and-Clock)
 * [Aggregate searching](Aggregate-searching)
 * [Breaking the shackles of the query interface with nfldb's types](Breaking-the-shackles-of-the-query-interface-with-nfldb's-types)
 * [More examples](More-examples)
