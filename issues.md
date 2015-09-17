@@ -1,0 +1,1 @@
+I'm having trouble writing a query to show how many rushing yards a defense allowed. I can't seem to be able to figure out how to determine which team was on defense during a given play. Any ideas?
