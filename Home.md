@@ -35,4 +35,3 @@ our IRC channel `#nflgame` on FreeNode.
 (http://www.sportfanalytics.com/fantasy)
         * Compare player performance to opposing DEF
         * Find players with the most targets in the Red Zone
-        * All data crunching done via nfldb
