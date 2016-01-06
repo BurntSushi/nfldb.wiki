@@ -53,7 +53,7 @@ to install it](https://wiki.postgresql.org/wiki/Detailed_installation_guides).
 
 I have been told that [Russ Brooks provides an excellent guide for setting up 
 PostgreSQL on a 
-Mac](http://russbrooks.com/2010/11/25/install-postgresql-9-on-os-x).
+Mac](http://www.russbrooks.com/2010/11/25/install-postgresql-9-on-os-x).
 
 
 ### Creating a database
