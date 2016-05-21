@@ -18,14 +18,12 @@ I'm trying to determine whether there is a stronger association between high pas
         for i in xrange(16):
             q.game(season_year=2015,season_type='Regular',week=i+1,home_team=t)
             for g in q.as_games():
-                print g
                 if g.home_score > g.away_score:
                     winLoss.append('W')
                 else:
                     winLoss.append('N')           
             q.player(position='RB')
             for a in q.as_aggregate():
-                print a
                 teamRushYds += a.rushing_yds
                 if teamRushYds > 150:
                     over150.append('Y')
