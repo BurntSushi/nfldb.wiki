@@ -1,4 +1,4 @@
-I'm trying to determine whether there is a stronger association between high passing yards and wins or between high rushing yards and wins. I'm placed the abbreviation of every team in a list, and I am attempting to iterate through the list and execute certain code for each team individually, then place it into an array. I have an array that will be filled with 'Y' (over 150 rush yards) or 'N' (less than 150 rush yards) values for every game last season and an array with 'W', 'T', or 'L' values for every game last season. Here is what I have. I managed to get two arrays: one filled with 'W's, 'T's, and 'L's and one filled with 'Y's and 'N's. The problem is I when I checked to see how many items were in each array (it should be 256), the length of winLoss was 233 and the length of over150 was 512.
+I'm trying to find the strength of the association between high rushing yards and wins. I'm placed the abbreviation of every team in a list, and I am attempting to iterate through the list and execute certain code for each team individually, then place it into an array. I have an array that will be filled with 'Y' (over 150 rush yards) or 'N' (less than 150 rush yards) values for every game last season and an array with 'W', 'T', or 'L' values for every game last season. Here is what I have. I managed to get two arrays: one filled with 'W's, 'T's, and 'L's and one filled with 'Y's and 'N's. The problem is I when I checked to see how many items were in each array (it should be 256), the length of winLoss was 233 and the length of over150 was 512.
 
     import nfldb
 
@@ -30,7 +30,7 @@ I'm trying to determine whether there is a stronger association between high pas
             q.player(position='RB',team=t)
             for a in q.as_aggregate():
                 teamRushYds += a.rushing_yds
-            if teamRushYds > 200:
+            if teamRushYds > 150:
                 over150.append('Y')
             else:
                 over150.append('N')
