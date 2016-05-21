@@ -16,7 +16,7 @@ I'm trying to determine whether there is a stronger association between high pas
 
     for t in teamsList:
         for i in xrange(16):
-            q.game(season_year=2015,season_type='Regular',week=int(i)+1,home_team=t)
+            q.game(season_year=2015,season_type='Regular',week=i+1,home_team=t)
             for g in q.as_games():
                 print g
                 if g.home_score > g.away_score:
