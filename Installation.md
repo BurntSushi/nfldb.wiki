@@ -172,6 +172,16 @@ The `nfldb` Python module should be installed through `pip` from
 It will automatically install dependencies for you (which include `nflgame`,
 `psycopg2`, `pytz` and `enum34`).
 
+**NOTE:** If you are installing on a machine with limited memory and the install fails with a `MemoryError`, install using the no-cache-dir flag:
+
+    pip2 install --no-cache-dir nfldb
+
+**NOTE:** If install fails with a compile error such as (CentOS) `./psycopg/psycopg.h:31:22: fatal error: libpq-fe.h: No such file or directory`, you may need to install an additional postgres module
+
+* On Ubuntu systems: `sudo apt-get install libpq-dev`
+* On RHEL/CentOS systems: `sudo yum install postgresql-devel`
+* On Mac: `brew install postgresql`
+
 If you don't have `pip` on your machine, then you should first make sure that 
 Python 2.7.x is installed (and **not** Python 3.x). Then, to install `pip`, 
 follow the instructions in this
