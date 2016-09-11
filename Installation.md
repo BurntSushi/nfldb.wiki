@@ -156,9 +156,7 @@ of tables:
      public | team        | table | nfldb
     (7 rows)
 
-If you're a Windows user, you'll need to look for a way to import a SQL file
-into an empty database. Note that you **still need to unzip the downloaded file 
-first.**
+If you're a Windows user, [follow this guide.](https://github.com/BurntSushi/nfldb/wiki/Detailed-Windows-PostgreSQL-installation)
 
 
 ## Installing the nfldb Python module
