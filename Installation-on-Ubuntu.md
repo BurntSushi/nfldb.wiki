@@ -105,5 +105,5 @@ You should now be able to login as that user and connect to `nfldb`:
 
 Now you can head back to the main installation instructions and start with
 [importing the 
-database](wiki/Installation#importing-the-nfldb-database).
+database](Installation#importing-the-nfldb-database).
 
