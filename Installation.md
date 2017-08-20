@@ -147,6 +147,7 @@ of tables:
                List of relations
      Schema |    Name     | Type  | Owner  
     --------+-------------+-------+-------
+     public | agg_play    | table | nfldb
      public | drive       | table | nfldb
      public | game        | table | nfldb
      public | meta        | table | nfldb
