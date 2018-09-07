@@ -1,2 +1,1 @@
-# footer
-this is the footer
+Thank You!
