@@ -39,16 +39,18 @@
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774445/3a50d372-192b-11e4-9f7c-53b915f31ba4.png" width="400px"/>
 
 11. Wait while installation completes  
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774454/5e2a4f12-192b-11e4-85dc-73f086acf070.png" width="400px"/>
 
 12. Finished installing, click `Finish`  
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774466/a911f5ac-192b-11e4-86df-01ff8f7699eb.png" width="400px"/>
 
 13. A new wizard opens up - Stack Builder 3.1.1; This wizard we are going to ignore.
 Click `Cancel` -> `Yes`  
 
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774482/d8a734f8-192b-11e4-8455-b19be898841e.png" width="400px"/>
-_
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774487/f1db4b76-192b-11e4-8ed5-1dc3d703985c.png" width="240px"/>
 
 14. Open Command Prompt and navigate to the install location selected in step 5. above  
