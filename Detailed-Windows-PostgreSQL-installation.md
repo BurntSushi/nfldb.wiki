@@ -76,11 +76,14 @@ If you are seeing `Access is denied.` it is likely that you are trying to incorr
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774631/d29c790c-192f-11e4-8725-a18d6ef6d1e1.png" width="400px"/>
 
 23. Create a copy of the sample config file found in `x:\Python27\share\nfldb`  
-<img src="https://cloud.githubusercontent.com/assets/2996205/3774651/19ae1c74-1930-11e4-8a89-e8a3f027372c.png" width="400px"/>  
+<img src="https://cloud.githubusercontent.com/assets/2996205/3774651/19ae1c74-1930-11e4-8a89-e8a3f027372c.png" width="400px"/>
+
 Rename this copy `config.ini`
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774665/4abd51fe-1930-11e4-9896-55a14d4cdf2e.png" width="400px"/>
-<img src="https://cloud.githubusercontent.com/assets/2996205/3774661/444fc1bc-1930-11e4-8686-97181e54a034.png" width="280px"/>  
-Edit two values in this config file: the timezone & the password for user `nfldb`; save and close the file  
+<img src="https://cloud.githubusercontent.com/assets/2996205/3774661/444fc1bc-1930-11e4-8686-97181e54a034.png" width="280px"/>
+
+Edit two values in this config file: the timezone & the password for user `nfldb`; save and close the file
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774678/a7b7b066-1930-11e4-9747-970479bc8e97.png" width="400px"/>
 
 24.  Create and save a file called `top-ten-qbs.py`
