@@ -44,7 +44,9 @@
 12. Finished installing, click `Finish`  
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774466/a911f5ac-192b-11e4-86df-01ff8f7699eb.png" width="400px"/>
 
-13. A new wizard opens up - Stack Builder 3.1.1; This wizard we are going to ignore. Click `Cancel` -> `Yes`  
+13. A new wizard opens up - Stack Builder 3.1.1; This wizard we are going to ignore.
+Click `Cancel` -> `Yes`  
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774482/d8a734f8-192b-11e4-8455-b19be898841e.png" width="400px"/>
 
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774487/f1db4b76-192b-11e4-8ed5-1dc3d703985c.png" width="240px"/>
@@ -65,10 +67,12 @@ Using superuser `postgres`, create a new database named `nfldb`.  Make the owner
 
 17. `psql.exe -U postgres -c "CREATE EXTENSION fuzzystrmatch;" nfldb`  
 Enable fuzzy string matching  
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774537/9deff410-192d-11e4-91c0-6e2a6a2bac00.png" width="400px"/>
 
 18. `psql.exe -U nfldb nfldb`  
 Using user `nfldb`, log into database `nfldb`  
+
 <img src="https://cloud.githubusercontent.com/assets/2996205/3774541/c3adf512-192d-11e4-9a13-7d6e0b6e8340.png" width="400px"/>
 
 `\q` to exit  
