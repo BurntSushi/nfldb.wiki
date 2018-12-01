@@ -1,7 +1,1 @@
-hello world!
-!dlrow olleh lol
-my name is clout boi
-yeah boi, this can be edited by people,
-please add the stuff here
-lol
-Nice!
+I skipped adding a new variable and just put C:\Python at the end of path because this method wasn't working
