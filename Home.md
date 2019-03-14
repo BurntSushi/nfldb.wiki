@@ -1,4 +1,4 @@
-Welcome to the nfldb wiki! The following is a list of topics that extend 
+Welcome to the ok wiki! The following is a list of topics that extend 
 [nfldb's API documentation](http://pdoc.burntsushi.net/nfldb) with examples and 
 explanation. I recommend reading the following links in the order in which they 
 are listed. (The links in the reference section can be skimmed and accessed 
