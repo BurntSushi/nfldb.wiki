@@ -1,1 +1,1 @@
-Nuhun atuh mang, nuhunnn pisannnn
+.
