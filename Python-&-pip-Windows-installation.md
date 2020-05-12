@@ -1,4 +1,4 @@
-A recurring problem encountered by beginners trying to use the `nfl*` family of modules (`nflgame`,`nfldb`,`nflvid`,`nflfan`) is simply in getting their Python environment properly configured.
+A recurring problem encountered by beginners trying to use the `nfl*` family of modules (`nflgame`,`nfldb`,`nflvid`,`nflfan`) is simply in getting their Python environment properly configured. 
 
 These notes all originate from various issue conversations throughout the referenced repositories.
 
